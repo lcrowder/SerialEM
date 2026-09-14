@@ -1580,7 +1580,7 @@ int CParallelTSHelper::DeleteISTargetFromItem(CMapDrawItem *item, int delInd, CS
 {
   int ind;
 
-  if (item->mNumIStargets == 0) {
+  if (item->mNumIStargets == 0 || item->mTSparamIndex < 0) {
     err = "The specified navigator item is not a parallel tilt series item";
     return 1;
   }

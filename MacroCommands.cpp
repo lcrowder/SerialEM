@@ -12687,14 +12687,14 @@ int CMacCmd::AdjustImShiftTargets()
   return 0;
 }
 
-int CMacCmd::DeleteItemImShiftTarget()
+int CMacCmd::DeleteParallelTSTarget()
 {
   CMapDrawItem *navItem = CurrentOrIndexedNavItem(mItemInt[1], mStrLine);
   if (!navItem)
     return 1;
   if (mItemInt[2] < 2) {
-    ABORT_LINE("Only image shift targets with index 2 or higher can be deleted "
-      "for line:\n\n");
+    ABORT_LINE("Only targets with index 2 or higher can be deleted from a parallel tilt "
+      "series item for line:\n\n");
   }
   if (mWinApp->mParallelTSHelper->DeleteISTargetFromItem(navItem, mItemInt[2] - 1, 
     mStrCopy)) {

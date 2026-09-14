@@ -3851,10 +3851,10 @@ void CNavigatorDlg::MouseDoubleClick(int button)
         }
 
       // Or, delete image shift target from parallel tilt series item
-      } else if (mItem->mNumIStargets) {
-        if (mItem->mTSparamIndex < 0 || 
-          mItem->mTSparamIndex >= GetTSparamArray()->GetSize()) {
-          SEMMessageBox("The parallel tilt series item is missing tilt series parameters");
+      } else if (mItem->mNumIStargets && mItem->mTSparamIndex >= 0) {
+        if (mItem->mTSparamIndex >= GetTSparamArray()->GetSize()) {
+          SEMMessageBox("Tilt series parameters for the given parallel tilt series item "
+            "were not found");
           return;
         }
 
