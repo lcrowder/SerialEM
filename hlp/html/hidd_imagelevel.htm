@@ -1,0 +1,136 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+  <HEAD>
+    <TITLE>Image Display Control Panel</TITLE>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <style type="text/css"> <!-- BODY { font-family:"Arial" }
+  TD { font-size:16 }
+  --></style>
+  </HEAD>
+  <BODY BGCOLOR="#ffffff" TEXT="#000000">
+    <basefont size="2">
+      <P><A NAME="hidd_imagelevel"></A><B><FONT size="3">Image Display Control Panel</FONT></B></P>
+      <P>This panel allows you to see and control how image intensities are displayed. 
+        When an image is acquired or read from a file, pixels are sampled over a 
+        particular area to determine how to scale the intensities for display. The 
+        program finds the lower and upper intensities beyond which only a certain small 
+        fraction of pixels have intensities, and stretches the contrast to map these 
+        limiting intensities to 0 and 255 in an intermediate byte image used for 
+        display. This byte image is displayed with a second mapping determined by the 
+        Brightness and Contrast sliders; 0 and 255 display as black and white on the screen 
+        when these sliders are in the middle position. These limiting values of the 
+        first mapping are shown 
+        in the Black and White text boxes. You can control the size of the area that 
+        will be analyzed, as well as the percent of pixels whose intensities will be 
+        saturated at each extreme. You can also simply change the black and white 
+        values directly. Nothing you do in this window will affect the pixel values 
+        that get saved to a file.</P>
+      <P><B>Black and White level sliders and text boxes</B></P>
+      <P>The text boxes show the image intensities that map to 0 and 255, and which then 
+        display to black and white 
+        on the screen with Brightness and Contrast in the middle position. The sliders 
+        are tied to these values, and the range of the sliders corresponds to minimum 
+        and maximum image intensities estimated by sampling the entire image.&nbsp; 
+        Because the sampling can miss bright pixels cause by X-rays, the latter values 
+        are typically not the same as the minimum and maximum intensities in the image, which you 
+        can determine with the <A HREF="menu_process.htm#hid_process_minmaxmean">Min/Max/Mean</A> 
+        command in the Process menu. You can adjust the sliders or enter new values in 
+        the boxes to control 
+        the degree of saturation at the extreme values in the image.&nbsp; You can enter 
+        values beyond the range of the sliders as well.</P>
+    <P>Note that these sliders do not correspond to the Black and White sliders in 
+      3dmod; rather, they are similar to the High and Low sliders that appear when 
+      3dmod is opened with the option to store values internally as 16-bit integers.</P>
+      <P><B>Brightness and Contrast sliders</B></P>
+      <P>Use these sliders to adjust the brightness and contrast settings of the display 
+        for the current image. Different images can have different brightness/contrast 
+        settings. A newly acquired image will inherit its settings from the previous 
+        image in the A buffer. If an image appears saturated at a uniform gray level 
+        after adjusting these sliders, you probably need to adjust the Black or White 
+        levels to see detail in these regions. If a bright area appears saturated, try 
+        raising the White level; if a dark area is saturated, lower the Black level.</P>
+      <P><B>Zoom</B></P>
+      <P>The text box displays the image zoom and allows a zoom value to be entered 
+        directly. The up and down arrows allow you to increase or decrease the zoom.&nbsp; 
+        The -/_ and =/+ hot keys and the mouse scroll wheel are more convenient for this 
+        purpose.</P>
+      <P><B>Cross&nbsp;&nbsp; (Hot key Shift+H)</B></P>
+      <P>When this option is selected, the program will always draw a large red cross in 
+        the center of the display, not just when shifting with the mouse.</P>
+    <P><strong>Tilt axis</strong></P>
+    <P>Use this button to turn a display of the tilt axis on all images on or off.&nbsp; 
+      With the option off, the tilt axis will be displayed only on Low Dose View or 
+      Search images when defining the Trial or Focus area.</P>
+      <P><strong>Auto</strong></P>
+      <P>Click this button to reset the brightness and contrast, and automatically set black and white levels using the 
+          procedure that is done when an image is acquired or read from a file, as 
+          described in the above introduction.</P>
+      <P><B>Set Truncation</B></P>
+      <P>Use this button to enter new values for the percent of pixels that will have 
+        their intensities truncated at the low and the high end of the intensity range, 
+        parameters controlling the histogram analysis for ignoring light or dark areas, and new values controlling how FFTs are scaled. 
+        You will enter four to six dialog boxes for entering new values. The first two are for 
+        entering the percent of pixels truncated at the low and high end of the range.&nbsp; 
+        </P>
+    <P>If ignoring either dark or light areas is selected, two boxes will open next.&nbsp; 
+      The first is for the maximum fraction of pixels that should be considered a 
+      light or dark area; if this fraction is too high, the levels could get set so 
+      that only black blobs or hot pixels are displayed.&nbsp; The default is 0.98.&nbsp; 
+      The second is for the fraction of the distance from the dip to the peak being 
+      excluded at which the white or black level should be set.&nbsp; The default is 
+      0.1.&nbsp; A negative value can be used and will make it truncate values around 
+      the dip itself. </P>
+    <P>The next box is for the mean gray level that FFTs should have at their edges when 
+        first displayed.&nbsp; Values in the range of 16 to 64 may be useful, although 
+        the actual perceived gray level will depend on how noisy the FFTs are.&nbsp; An 
+        entry of 0 here will disable the special scaling of FFTs. The final text box 
+        sets the relative diameter of a ring of pixels whose mean magnitude will be 
+        displayed as white.&nbsp; Useful values are in the range of 0.002 to 0.025, 
+        depending on whether there may be detail at the lowest frequencies that you want 
+        to appear in the display.&nbsp; If any of these parameters are changed, the current image will 
+        be re-analyzed and displayed with the new settings, which will apply for new images that are acquired.&nbsp; 
+        Note that all of these parameters affect the setting of&nbsp; the Black and 
+        White levels, which you can change if there is too much or not enough truncation 
+        of extreme values.</P>
+      <P><B>Set Area Fraction</B></P>
+      <P>Use this button to enter a new value for the fraction of image to analyze when 
+        determining the Black and White levels. Enter a fraction of the linear extent 
+        of the image. For example, if you enter 0.5, then only pixels from 256 to 768 
+        in X and Y in a 1024 x 1024 pixel image will be analyzed, which is actually only 
+        one-quarter of the image area.</P>
+      <P><strong>Autocontrast</strong></P>
+      <P>Keep this box checked to automatically set the black and white levels whenever a 
+          new image is acquired or read from a file, as described in the above 
+          introduction. If unchecked, that procedure will be skipped and the black and 
+          white levels will remain fixed even as new images are loaded.</P>
+      <P><strong>Log Scale</strong></P>
+      <P>Check this box to apply a logarithmic scaling to the pixels in the displayed 
+          image. When using the log scale, you may get more desirable results by setting a 
+          smaller percentage of pixels to truncate at high intensity.</P>
+      <P><B>False color</B></P>
+      <P>Use this button to display the current image in false color; the hot key F12 
+        can also be used.&nbsp; Contrast inversion can be used to invert the color ramp.</P>
+      <P><b>Invert</b></P>
+    <P>Use this button to invert the image contrast; the hot key F11 can also be used.</P>
+      <P><B>Extra info&nbsp; (Hot key Shift+X)</B></P>
+      <P>Use this button to turn the display of scale bars, min/max/mean, FOV, camera name, and 
+          dose rate on or off.</P>
+    <P><strong>Ignore&nbsp; dark and/or light areas</strong></P>
+    <P>These two checkboxes cause the program to analyze for a multimodal distribution 
+      with a &#39;kernel&#39; histogram, which is a smoothed histogram involving computation 
+      of a kernel function for each sample point.&nbsp; With one of the boxes checked, 
+      it will look for the two highest peaks in the histogram and find the lowest 
+      point in the dip between them.&nbsp; With just <strong>dark</strong> checked, 
+      the black level will be set a bit below the dip (0.1 of the way from the dip to 
+      the peak, by default).&nbsp; With just <strong>light</strong> checked, the white 
+      level will be set a bit above the dip.&nbsp; With both options checked, the 
+      program will try to find three peaks in the histogram, and set the black level a 
+      bit below the dip between the lower and middle peak, and the white level to a 
+      bit above the dip between middle and upper peaks.</P>
+    <P>Up to 4 kernel histograms may need to be computed to find the peak, so the time 
+      for this operation may be significant during prolonged acquisition.&nbsp; Set 
+      Debug Output to 1 to see the time required.</P>
+      <P>&nbsp;</P>
+    </basefont>
+  </BODY>
+</HTML>
