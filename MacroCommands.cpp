@@ -9303,9 +9303,10 @@ int CMacCmd::ManyChoiceBox(void)
         if (dlg.mIsRadio && dlg.mRadioVal == index) {
           changeRadioVal = true;
         }
-        if (index >= 0 && index < dlg.mNumChoices && 
+        if (index >= 0 && index < dlg.mNumChoices &&
           VEC_FIND(dlg.mDisableInds, index) == dlg.mDisableInds.end()) {
           dlg.mDisableInds.push_back(index);
+        }
       }
 
       if (dlg.mDisableInds.size() >= dlg.mNumChoices)
