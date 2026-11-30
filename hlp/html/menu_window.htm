@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+  <HEAD>
+    <TITLE>Window Menu Commands</TITLE>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <style type="text/css"> <!-- BODY { font-family:"Arial" }
+  TD { font-size:16 }
+      .style1
+      {
+        width: 190px;
+      }
+      .style2
+      {
+        width: 535px;
+      }
+      .auto-style1 {
+        width: 571px;
+      }
+  --></style>
+  </HEAD>
+  <BODY BGCOLOR="#ffffff" TEXT="#000000">
+    <basefont size="2">
+      <P><A NAME="menu_window"></A><B><FONT size="3">Window menu commands</FONT></B></P>
+      <P>The Window menu offers the following commands, which enable you to manipulate 
+        multiple image windows in SerialEM:</P>
+      <TABLE BORDER cols="2">
+        <TR VALIGN="top">
+          <TD class="style1"><A HREF="#hid_window_new">New Window</A></TD>
+          <TD class="auto-style1">Copies active image to a new image window.</TD>
+        </TR>
+        <TR VALIGN="top">
+           <TD class="style1"><A HREF="#hid_window_new_locator">New Locator Window</A></TD>
+          <TD class="auto-style1">Opens a window with an adjustable box showing displayed portion of 
+            active image.</TD>
+        </TR>
+        <TR VALIGN="top">
+          <TD class="style1"><A HREF="#hid_window_cascade">Cascade</A></TD>
+          <TD class="auto-style1">Arranges windows in an overlapped fashion.</TD>
+        </TR>
+        <TR VALIGN="top">
+          <TD class="style1"><A HREF="#hid_window_tile">Tile</A></TD>
+          <TD class="auto-style1">Arranges windows in non-overlapped tiles.</TD>
+        </TR>
+        <TR VALIGN="top">
+          <TD class="style1"><A HREF="#hid_resize_main">Resize Main</A></TD>
+          <TD class="auto-style1">Resizes the main window to fill available space.</TD>
+        </TR>
+        <TR VALIGN="top">
+          <TD class="style1"><A HREF="#hid_window_stage_move_tool">Stage Move Tool...</A></TD>
+          <TD class="auto-style1">Opens a panel for moving the stage.</TD>
+        </TR>
+        <TR VALIGN="top">
+          <TD class="style1"><a href="#hid_window_showscopecontrolpanel">Show Scope Control</a></TD>
+          <TD class="auto-style1">Toggles whether the Microscope Control panel is included in 
+            stack of panels.</TD>
+        </TR>
+        <TR VALIGN="top">
+          <TD class="style1"><a href="#hid_window_takescreenshot">Take Image Snapshot</a></TD>
+          <TD class="auto-style1">Opens a dialog for taking snapshots of the image window.</TD>
+        </TR>
+       <TR VALIGN="top">
+          <TD class="style1"><a href="#hid_window_multichannelstemdisplay">Multichannel Display...</a></TD>
+          <TD class="auto-style1">Opens a dialog to control displaying STEM images from selected detectors in separate windows.</TD>
+        </TR>
+         <TR VALIGN="top">
+          <TD class="style1"><A HREF="#hid_window_all">Window 1, 2, ...</A></TD>
+          <TD class="auto-style1">Goes to specified window.</TD>
+        </TR>
+      </TABLE>
+      <BR>
+      <P><A NAME="hid_window_new"></A><B>New Window command (Window menu)</B></P>
+      <P>Use this command to copy the active image into a new window.</P>
+      <P><A NAME="hid_window_new_locator"></A><B>New Locator Window command (Window menu)</B></P>
+      <p>Use this command to open a Locator window tied to the image in the currently 
+        active buffer, which must be a buffer in the main image stack.&nbsp; This window 
+        will have a copy of the active image and a red box around the area being 
+        displayed for that image.&nbsp; When the original image is zoomed or panned, the 
+        box will be redrawn in the Locator. Clicking with the left mouse button in the 
+        Locator will center the original image at that point.&nbsp; The red box is the 
+        same as the one that can be drawn with Ctrl-Shift and the left mouse button, and 
+        it can be moved or resized with the left mouse button in the same way.&nbsp; The 
+        cursor will indicate whether the mouse will shift the whole box, an edge, or a 
+        corner.&nbsp; When such a change is finished, the original image will be made 
+        current and its zoom and position&nbsp; will be set based on the box size and 
+        position.&nbsp; The box will then be redrawn to reflect this new display.&nbsp; 
+        Here are some details about the behavior:</p>
+    <ul>
+      <li>Only one Locator can be opened for an image, but multiple Locators can be 
+        opened for different images.</li>
+      <li>The title of the Locator includes a small number for images that are not Navigator 
+        maps, or the last 5 didgits of the map ID for maps.</li>
+      <li>Zoom controls are disabled for the Locator window. If the window is resized, 
+        the zoom is adjusted so that the image still fills the window.</li>
+      <li>If the original image is copied to another buffer, the Locator operates only 
+        on one copy of the image: the one in the active buffer if it is shown there, 
+        otherwise on the one in the buffer with a higher letter.&nbsp; For example, if a 
+        montage map is read 
+        into buffer G and a Locator opened for it, it will show the display area in 
+        buffer G when that is the active buffer and operate on that buffer, but if you 
+        switch to the copy in buffer B, it will reflect and operate on the subarea shown 
+        there.&nbsp; In this case, the red box is not drawn when other buffers are 
+        displayed, but if you click in the Locator it will show the copy in the higher 
+        buffer.</li>
+      <li>The Locator becomes inactive when the original image is no longer present in 
+        the main buffer stack.&nbsp; If the Locator window has a map, it will become 
+        active again if the map is read back in.</li>
+      <li>When a new Locator window is opened, inactive windows (ones with no associated 
+        original image in a buffer) will be closed unless they correspond to a map in 
+        the current Navigator file.</li>
+    </ul>
+      <P><A NAME="hid_window_cascade"></A><B>Cascade command (Window menu)</B></P>
+      <P>Use this command to arrange multiple image windows in an overlapped fashion.
+      </P>
+      <P><A NAME="hid_window_tile"></A><B>Tile command (Window menu)</B></P>
+      <P>Use this command to arrange multiple image windows in a non-overlapped fashion.</P>
+      <P><A NAME="hid_resize_main"></A><B>Resize Main command (Window menu)</B></P>
+      <P>Use this command to restore the main window to fill all of the space inside the 
+        SerialEM frame.</P>
+      <P>Shortcut Key CTRL+SHIFT+R.</P>
+    <P><A NAME="hid_window_stage_move_tool"></A><B>Stage Move Tool command (Window menu)</B></P>
+    <P>Use this command to open the <a href="hidd_stagemovetool.htm">Stage Move Tool</a>, 
+      which allows you to move the stage in any direction by a fraction or multiple of 
+      the camera field of view.</P>
+    <P><A NAME="hid_window_showscopecontrolpanel"></A><B>Show Scope Control command (Window menu)</B></P>
+    <P>Use this command to toggle whether the <a href="hidd_remotecontrol.htm">Microscope Control Panel</a> 
+      is included in the collection of control panels.&nbsp; If you have no use for 
+      it, you can remove it completely instead of having it closed up.</P>
+    <P><A NAME="hid_window_takescreenshot"></A><B>Take Image Snapshot command (Window menu)</B></P>
+    <P>Use this command to open the <a href="hidd_screenshot.htm">Image Snapshot</a> dialog and take
+      a snapshot of the contents of an image window.
+    </P>
+    <P><A NAME="hid_window_multichannelstemdisplay"></A><B>Multichannel Display command (Window menu)</B></P>
+      <p>Use this command to open a dialog with a set of checkboxes for controlling 
+        whether different STEM channels are displayed in separate windows.&nbsp; Use the 
+        first checkbox to control whether to use the multi-window display.&nbsp; The 
+        checkboxes below select which detectors will be displayed in separate windows.&nbsp; 
+        When this display is enabled, the windows will open on the next STEM 
+        acquisition, unless there is already a side-by-side FFT window open.&nbsp; A 
+        window will be opened for every channel selected in the dialog, with the name of 
+        the detector in the title bar.&nbsp;&nbsp; If the acquisition does not acquire 
+        from all of those channels, the rest of the windows will be left blank. A new 
+        acquisition will roll the existing images down in the buffer stack for each 
+        window, which can contain 3 images by default.&nbsp; The number of buffers can 
+        be set with the MaxMultiChannelBuffers property entry.&nbsp; Buffers are labeled 
+        as AS, BS, etc.&nbsp; They also have a label 'New' for a new addition to the 
+        stack.&nbsp; When a subsequent acquisition does not not include all of the 
+        currently displayed channels, that label will change to 'Old' for the channels 
+        not included.</p>
+    <p>The windows will be arranged in one or more columns to the right of the main 
+      image display so as to maximum the zoom.&nbsp; The behavior is similar to that 
+      with the side-by-side FFT.&nbsp; If the program window is resized, these windows 
+      will be resized and may be rearranged.&nbsp; Resizing the right edge of a window 
+      in the right-most or only column will change the amount of empty space to the 
+      right of the windows, and resizing the bottom edge of a window in the bottom 
+      row, or of the main window, will change the empty space below the windows.&nbsp; 
+      Resizing at the junction between the main window and the multi-channel windows 
+      will change the fractional allocation of available space between the two kinds 
+      of windows.</p>
+    <p>Closing any of the windows will close all of them.&nbsp; The windows will also 
+      be closed when this dialog is closed with OK, when an FFT is taken (if the 
+      option for side-by-side FFT display is on), and when settings are read in.</p>
+    <p>Development of this display capability was funded by Direct Electron and 
+      DECTRIS.</p>
+      <P><A NAME="hid_window_all"></A><B>1, 2, ... command (Window menu)</B>
+      <P>SerialEM displays a list of image windows at the bottom of the Window menu. A 
+        check mark appears in front of the name of the active window. Choose a window 
+        from this list to make it active.
+      </P>
+    </basefont>
+  </BODY>
+</HTML>
