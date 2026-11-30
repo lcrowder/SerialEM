@@ -9303,7 +9303,8 @@ int CMacCmd::ManyChoiceBox(void)
         if (dlg.mIsRadio && dlg.mRadioVal == index) {
           changeRadioVal = true;
         }
-        if (index >= 0 && index < dlg.mNumChoices)
+        if (index >= 0 && index < dlg.mNumChoices && 
+          VEC_FIND(dlg.mDisableInds, index) == dlg.mDisableInds.end()) {
           dlg.mDisableInds.push_back(index);
       }
 
@@ -9313,8 +9314,7 @@ int CMacCmd::ManyChoiceBox(void)
       // If the current radio value is disabled, change it to the first enabled option
       if (changeRadioVal) {
         for (int i = 0; i < dlg.mNumChoices; i++) {
-          if (std::find(dlg.mDisableInds.begin(), dlg.mDisableInds.end(), i) == 
-            dlg.mDisableInds.end()) {
+          if (VEC_FIND(dlg.mDisableInds, i) == dlg.mDisableInds.end()) {
             dlg.mRadioVal = i;
             break;
           }
