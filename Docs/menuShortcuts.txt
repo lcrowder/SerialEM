@@ -1,0 +1,390 @@
+And by the way, when you add a menu item to the help, you need to add the
+entry to aliases.h by hand.
+AND IF YOU ADD A WHOLE MENU, INCREASE TOOL_MENU_INDEX
+
+Top-level Alt keys:
+F G E C O S T I P N L W H
+
+For Navigator menus
+V M A R
+
+File:
+A
+C
+D
+E
+F
+I
+K
+L
+M
+N
+O
+P
+R
+S
+V
+W
+X
+
+
+Log:
+A
+C
+D
+F
+M
+N
+O
+P
+R
+S
+T
+V
+
+Settings:
+A
+B
+C
+D
+E
+F
+M
+N
+O
+P
+R
+S
+U
+  Specialized & Misc options:
+  2
+  A
+  B
+  C
+  D
+  F
+  K
+  M
+  N
+  O
+  P
+  S
+  T
+
+Camera:
+A
+B
+C
+D
+E
+F
+G
+H
+I
+L
+M
+N
+O
+P
+Q
+R
+S
+T
+U
+V
+W
+X
+Z
+6
+
+Calibration:
+  Image&Stage shift
+  A
+  C
+  D
+  E
+  F
+  G
+  I
+  L
+  M
+  O
+  R
+  S
+  T
+  U
+  V
+  W
+  Pixel Size
+  9
+  A
+  B
+  L
+  P
+  Focus & Tuning
+  A
+  B
+  C
+  E
+  F
+  G
+  L
+  M
+  N
+  S
+  T
+  X
+  Z
+  Beam & Spot
+  A
+  B
+  C
+  E
+  I
+  L
+  P
+  R
+  S
+  U
+  Z
+  2
+A
+B
+C
+D
+E
+F
+G
+H
+I
+L
+M
+N
+O
+P
+Q
+R
+S
+T
+U
+V
+
+Focus:
+A
+B
+C
+D
+E
+F
+G
+H
+I
+L
+M
+N
+O
+P
+R
+S
+T
+U
+V
+W
+X
+Y
+
+Script
+A
+B
+C
+E
+D
+F
+G
+H
+I
+K
+L
+M
+N
+O
+P
+R
+S
+T
+U
+V
+W
+Y
+Z
+
+Tasks:
+  Eucentricity:
+  A
+  B
+  E
+  F
+  O
+  P
+  R
+  T
+A
+B
+C
+D
+E
+G
+I
+K
+L
+M
+N
+O
+P
+R
+S
+T
+U
+V
+W
+Z
+
+Tilt series:
+A
+B
+C
+D
+E
+F
+G
+I
+K
+L
+M
+N
+O
+P
+R
+S
+T
+U
+V
+X
+Y
+Z
+
+Process:
+A
+B
+C
+D
+E
+F
+G
+H
+I
+K
+L
+M
+N
+O
+P
+Q
+R
+S
+T
+U
+V
+X
+Z
+
+Navigator:
+
+A
+B
+C
+D
+E
+F
+G
+H
+I
+K
+L
+M
+N
+O
+P
+R
+S
+T
+U
+V
+W
+Y
+
+  Options:
+R
+S
+
+NAVIGATOR MENUS
+  File
+A
+C
+L
+M
+S
+I
+P
+
+  Options
+A
+B
+L
+P
+U
+X
+
+  View
+I
+L
+N
+R
+
+  Map/Polygon
+A
+B
+C
+E
+I
+P
+R
+S
+
+  Transformations
+C
+E
+F
+R
+S
+T
+U
+
+Realign
+C
+E
+F
+P
+R
+S
+T
+U
+
+IMAGING STATE MENUS
+  File
+A
+L
+S
+
+  View
+S
