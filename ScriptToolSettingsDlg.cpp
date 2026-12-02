@@ -97,7 +97,6 @@ int CScriptToolSettingsDlg::ButtonSetToList(CString &listStr)
 {
   int ind, num;
   IntVec buttons;
-  char *str;
   listStr = "";
 
   if (mScriptButtonSet.empty()) {
@@ -112,9 +111,13 @@ int CScriptToolSettingsDlg::ButtonSetToList(CString &listStr)
       buttons.push_back(*it);
     }
   }
-  str = listToString(&buttons[0], (int)buttons.size());
-  //listStr = (CString)str;
-  //free(str);
+  for (ind = 0; ind < (int)buttons.size(); ind++) {
+    CString scriptNum;
+    scriptNum.Format("%d", buttons[ind] + 1);
+    if (ind)
+      listStr += ",";
+    listStr += scriptNum;
+  }
   return 0;
 }
 
