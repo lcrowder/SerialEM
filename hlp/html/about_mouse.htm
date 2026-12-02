@@ -1,0 +1,655 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+  <HEAD>
+    <TITLE>Mouse and Keyboard Controls</TITLE>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <style type="text/css"> <!-- BODY { font-family:"Arial" }
+  TD { font-size:16 }
+      .style1
+      {
+        width: 85%;
+        height: 225px;
+      }
+      .style2
+      {
+        width: 145px;
+      }
+      .style6
+      {
+        width: 163px;
+      }
+      .style9
+      {
+        width: 240px;
+      }
+      .style11
+      {
+        width: 226px;
+      }
+      .style12
+      {
+        width: 310px;
+      }
+      .style13
+      {
+        width: 145px;
+        font-weight: bold;
+      }
+      .style14
+      {
+        width: 226px;
+        font-weight: bold;
+      }
+      .style15
+      {
+        width: 310px;
+        font-weight: bold;
+      }
+      .style16
+      {
+        width: 240px;
+        font-weight: bold;
+      }
+      .style17
+      {
+        width: 163px;
+        font-weight: bold;
+      }
+      .auto-style7 {
+        width: 371px;
+        font-weight: bold;
+      }
+      .auto-style9 {
+        width: 371px;
+      }
+      .auto-style16 {
+        width: 99px;
+        font-weight: bold;
+      }
+      .auto-style17 {
+        width: 99px;
+      }
+      .auto-style20 {
+        width: 213px;
+        font-weight: bold;
+      }
+      .auto-style21 {
+        width: 213px;
+      }
+      .auto-style22 {
+        width: 154px;
+        font-weight: bold;
+      }
+      .auto-style23 {
+        width: 154px;
+      }
+      .auto-style24 {
+        width: 178px;
+        font-weight: bold;
+      }
+      .auto-style25 {
+        width: 178px;
+      }
+      .auto-style26 {
+        width: 168px;
+        font-weight: bold;
+      }
+      .auto-style27 {
+        width: 168px;
+      }
+  --></style>
+  </HEAD>
+  <BODY BGCOLOR="#ffffff" TEXT="#000000">
+    <basefont size="2">
+      <P><A NAME="about_mouse"></A><B><FONT size="3">Mouse and Keyboard Controls</FONT></B></P>
+      <P><B>Mouse actions in the image display window:</B></P>
+      <P><B><I>Left mouse button click:</I></B> Place a marker point in the image and 
+        print the coordinates and value in the middle panel of the status bar. If the 
+        Navigator window is open, the stage position in microns will be placed in the 
+        right panel of the status bar.&nbsp; Several 
+        procedures make use of the position of a marker point.&nbsp; If the image is an 
+        FFT that shows Thon rings, you can click at the position of the first minimum, 
+        and the program will show the estimated defocus in the status bar and draw a set 
+        of circles at the corresponding zeros of the CTF, or the program can fit to the 
+        CTF if you have that option selected.&nbsp; See the
+        <a href="menu_process.htm#hid_process_fft">FFT command help</a> for details.&nbsp; 
+        The marker point can actually be placed outside of the image, but very few 
+        operations recognize that as a valid position: the stage position in the status 
+        bar, <strong>Go to Marker</strong> in the Navigator window, and the Shift-P hot 
+        key and <strong>To Marker </strong>in the Image Alignment &amp; Focus control panel 
+        for shifting to the marker position.</P>
+    <P><B><I>Shift - Left mouse button click:</I></B> Remove the marker point if one 
+      is set.&nbsp; This is useful for getting rid of unwanted rings drawn on an FFT 
+      or for showing the multiple Record pattern around the current Navigator point 
+      instead of around the marker.</P>
+    <P><B><I>Ctrl - Left mouse button click: </I></B>When fitting the CTF to Thon 
+      rings in an FFT, do not search for astigmatism, just defocus.</P>
+    <P><B><I>Middle mouse button click:</I></B> If the image is an FFT, the program 
+      will show the spatial frequency and periodicity (resolution) of the clicked 
+      position in the status bar.</P>
+      <P><B><I>Ctrl - middle mouse button click:</I></B> Zoom up around the clicked 
+        point.</P>
+    <P><strong><em>Shift - middle mouse button click:</em></strong> Set one of the 
+      positions for coma measurement when the <a href="hidd_coma_vs_is_cal.htm">Coma 
+      vs. Image Shift Calibration dialog</a> is open.</P>
+      <P><B><I>Ctrl - right mouse button click:</I></B> Zoom down around the clicked 
+        point.</P>
+      <P><B><I>Left mouse button drag:</I></B> Holding the left button down and moving 
+        the mouse will pan the image, if it is zoomed bigger than will fit in the 
+        window; or, if there is a drawn line or box and the cursor is near that item and 
+        changed to show that it can be modified, dragging with this button will resize 
+        or move the item.</P>
+      <P><B><I>Shift - left mouse button drag:</I></B> Draw a line for measuring 
+        a distance or angle. Press and hold the shift key, then press the left mouse button at the 
+        starting point of the line. Hold the button down and move the mouse to the 
+        desired endpoint of the line. The status bar will show a dynamic display of the 
+        line length and orientation as you move the endpoint, and the final values will be printed in 
+        the log window when you release the mouse button.&nbsp; After the line is drawn, 
+        you can shift it or move one endpoint with the left mouse button when the 
+        pointer is nearby and appears as a cross with arrowheads or a line with two 
+        arrowheads, respectively.&nbsp; You can crop out the image in 
+        a box around this line with the <A HREF="menu_process.htm#hid_process_cropimage">Crop 
+          Image</A> command in the Process menu.</P>
+      <P style="Z-INDEX: 0"><B><I>Ctrl - Shift - left mouse button drag:</I></B> Draw a 
+        box for measuring size or cropping. Press and hold the shift and Ctrl keys, 
+        then press the left mouse button at one corner of the box. Hold the button down 
+        and move the mouse to the desired position of the other corner. The status bar 
+        will show a dynamic display of the box size as you move the corner. After the 
+        box is drawn, you can shift the box with the left mouse button when the pointer 
+        is inside and appears as a cross with arrowheads, or you can resize the box from 
+        an edge or corner when the pointer is within ~10 pixels and appears as a line 
+        with two arrowheads. You can 
+        crop out this image area with the <A HREF="menu_process.htm#hid_process_cropimage">Crop 
+          Image</A> command in the Process menu.&nbsp; You can get its statistics 
+        with the <A href="menu_process.htm#hid_process_minmaxmean">Min/Max/Mean</A> command 
+        in the Process menu.</P>
+      <P><B><I>Right mouse button drag:</I></B> Holding the right button down and moving 
+        the mouse will change the alignment shift of the image. If the image is in 
+        buffer A, or it is a montage overview in buffer B, this will also change microscope image shift so that the next image 
+        acquired will match the image with this alignment shift. If there is a marker 
+        point on the image being aligned to, its position will show up in red. There is 
+        an option available in the <a href="hidd_alignfocus.htm">Image Alignment &amp; Focus 
+        control panel</a> to have particularly large moves with the right mouse 
+        button move the stage instead of change the microscope image shift.</P>
+      <P><B><I>Shift - right mouse button drag:</I></B> Shifting the image in buffer A 
+        while holding the Shift key down will result in the stage being moved, rather 
+        than microscope image shift being changed.</P>
+    <P><strong><em>Right mouse button double click:</em></strong> Double clicking the 
+      right mouse button at a point in the display for buffer A, or for buffer B with 
+      a montage overview, acquires an image centered on that point; namely, it is 
+      equivalent to placing the marker point at that point, using the Shift P hot key 
+      or the <strong>Go To Marker</strong> button in the
+      <a href="hidd_alignfocus.htm">Image Alignment &amp; Focus control panel</a> to 
+      center the microscope field of view on that point, then acquiring an image of 
+      the same type as the one being clicked in.&nbsp; As with those shift operations 
+      or dragging with the right mouse button, image shift will be changed unless the 
+      option <strong>Move stage for big mouse shifts</strong> is selected in that 
+      panel and the shift is above the threshold for moving the stage.&nbsp; In Low 
+      Dose mode, a Preview will be taken if a Record is clicked in; otherwise the 
+      image will match the kind that was clicked in.&nbsp; The point need not be 
+      within the image area; it can be anywhere in the window.&nbsp; When stage 
+      movement is used, the new image will be aligned with image shift to bring the 
+      clicked point to the center, provided that the point is on actual image (not the 
+      gray area for an image that was mouse-shifted).&nbsp; A second shot is taken at 
+      the aligned position if the amount of image area that is no longer visible after 
+      this alignment exceeds a threshold set with the 
+            <a href="menu_settings.htm#hid_specializedmisc_setthresholdforright">Set Threshold for 
+              Right-dbl-click 2nd shot</a> command in the Settings - Specialized &amp; 
+      Misc. Options submenu.</P>
+    <P><strong><em>Shift - right mouse button double click:  </em></strong>Double 
+      clicking the right mouse button with Shift held down will force a stage movement 
+      to that position and acquire an image there.</P>
+    <P><i><b>Scroll wheel:</b></i> The scroll wheel will zoom the image up and down 
+      unless the Ctrl key is down, as long as the mouse is over the image display 
+      window and the main program window has focus.&nbsp; If the mouse if over the 
+      Navigator window and not over the image window, it will scroll the Navigator 
+      even though the main program has focus.&nbsp; Similarly, when it is over the log 
+      window and not&nbsp; the image window, it will scroll the log without having to 
+      click on it.</P>
+    <P><b>When the Navigator window is open</b>, the mouse buttons have additional 
+      functions:</P>
+    <table class="style1" BORDER style="Z-INDEX: 0">
+      <tr>
+        <td class="auto-style24">
+          Button clicked</td>
+        <td class="auto-style26">
+          Default</td>
+        <td class="auto-style7">
+          Edit Mode</td>
+        <td class="auto-style22">
+          Adding Points/Polygon</td>
+        <td class="auto-style16">
+          Moving Item</td>
+        <td class="auto-style20">
+          Hole Finder Editing</td>
+      </tr>
+      <tr>
+        <td class="auto-style25">
+          Ctrl-Left</td>
+        <td class="auto-style27">
+          Select nearest item</td>
+        <td class="auto-style9">
+          Add nearest item to selection</td>
+        <td class="auto-style23">
+          &nbsp;</td>
+        <td class="auto-style17">
+          &nbsp;</td>
+        <td class="auto-style21">
+          Toggle nearest point exclusion</td>
+      </tr>
+      <tr>
+        <td class="auto-style25">
+          Left</td>
+        <td class="auto-style27">
+          &nbsp;</td>
+        <td class="auto-style9">
+          Select nearest item</td>
+        <td class="auto-style23">
+          Add point</td>
+        <td class="auto-style17">
+          Move item</td>
+        <td class="auto-style21">
+          &nbsp;</td>
+      </tr>
+      <tr>
+        <td class="auto-style25">
+          Ctrl-Left held down</td>
+        <td class="auto-style27">
+          &nbsp;</td>
+        <td class="auto-style9">
+          Add points to selection as mouse passes over or near them</td>
+        <td class="auto-style23">
+          &nbsp;</td>
+        <td class="auto-style17">
+          &nbsp;</td>
+        <td class="auto-style21">
+          Toggle exclusion as mouse passes over points</td>
+      </tr>
+      <tr>
+        <td class="auto-style25">
+          Left Double-click</td>
+        <td class="auto-style27">
+          &nbsp;</td>
+        <td class="auto-style9">
+          Delete current point if it is only selected item</td>
+        <td class="auto-style23">
+          &nbsp;</td>
+        <td class="auto-style17">
+          &nbsp;</td>
+        <td class="auto-style21">
+          &nbsp;</td>
+      </tr>
+      <tr>
+        <td class="auto-style25">
+          Shift-Left Double-click</td>
+        <td class="auto-style27">
+          &nbsp;</td>
+        <td class="auto-style9">
+          Remove nearby position from multiple Record pattern around current point if it 
+          is the only selected item</td>
+        <td class="auto-style23">
+          &nbsp;</td>
+        <td class="auto-style17">
+          &nbsp;</td>
+        <td class="auto-style21">
+          &nbsp;</td>
+      </tr>
+      <tr>
+        <td class="auto-style25">
+          Middle</td>
+        <td class="auto-style27">
+          &nbsp;</td>
+        <td class="auto-style9">
+          Add point to current group</td>
+        <td class="auto-style23">
+          Add point</td>
+        <td class="auto-style17">
+          &nbsp;</td>
+        <td class="auto-style21">
+          &nbsp;</td>
+      </tr>
+      <tr>
+        <td class="auto-style25">
+          Right</td>
+        <td class="auto-style27">
+          &nbsp;</td>
+        <td class="auto-style9">
+          Move current point</td>
+        <td class="auto-style23">
+          Move last added point</td>
+        <td class="auto-style17">
+          Move item</td>
+        <td class="auto-style21">
+          &nbsp;</td>
+      </tr>
+      <tr>
+        <td class="auto-style25">
+          Ctrl-Shift Middle</td>
+        <td class="auto-style27">
+          Add polygon if enabled in Autocontouring dialog</td>
+        <td class="auto-style9">
+          &nbsp;</td>
+        <td class="auto-style23">
+          &nbsp;</td>
+        <td class="auto-style17">
+          &nbsp;</td>
+        <td class="auto-style21">
+          &nbsp;</td>
+      </tr>
+     <tr>
+        <td class="auto-style25">
+          Shift-Middle Double-click</td>
+        <td class="auto-style27">
+          Load map if near blue line around map</td>
+        <td class="auto-style9">
+          Load map if near blue line around map</td>
+        <td class="auto-style23">
+          &nbsp;</td>
+        <td class="auto-style17">
+          &nbsp;</td>
+        <td class="auto-style21">
+          &nbsp;</td>
+      </tr>
+    </table>
+      <P>After finding points with the Hole Finder and before making them into Navigator 
+        points, the operations in the right column for including or excluding individual 
+        points take priority over other Navigator operations.</P>
+    <P><strong>Menu shortcut keys:</strong> The keyboard can be used not only for all 
+      the hot keys listed next, but also to select almost any menu item by means of 
+      its shortcut keys.&nbsp; Press Alt and the shortcut key letter of each main menu 
+      item will be underlined. Holding Alt down, you can then press one of those 
+      letters to open that menu, and you will see a letter underlined for almost all 
+      menu entries.&nbsp; Press that letter to select that item or open a submenu, 
+      where more shortcut keys will be underlined.</P>
+    <P>&nbsp;</P>
+    <P><strong>F1 for help on menu items and dialog boxes:</strong> Pressing F1 while 
+      the mouse is over a menu item or dialog box will open the help for the given 
+      item.&nbsp; This is the easiest way to open the help for a menu item and it 
+      works regardless of whether the item is enabled.&nbsp; The <strong>? </strong>button in each dialog box does the same thing as F1.</P>
+    <P>&nbsp;</P>
+    <P><B>Hot keys:</B></P>
+      <TABLE cols="2" BORDER style="Z-INDEX: 0">
+        <TBODY>
+          <TR VALIGN="top">
+            <TD width="85">-/_</TD>
+            <TD>Zoom an image down</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">=/+</TD>
+            <TD>Zoom an image up around the current center of the image</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">A</TD>
+            <TD>Toggle Acquire setting of current Navigator item</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">C</TD>
+            <TD>Toggle Corner point setting of current Navigator item</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">R</TD>
+            <TD>Toggle Registration point setting of current Navigator item</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl A</TD>
+            <TD>Autoalign</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl B</TD>
+            <TD>Toggle 'Blank beam when screen down' in Low Dose control panel</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl D</TD>
+            <TD>Toggle doing Ctffind fit when clicking on FFT</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl E</TD>
+            <TD>Acquire image with Search parameters (or View camera parameters, if using View 
+              for Search)</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl F</TD>
+            <TD>Acquire image with Focus parameters</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl G</TD>
+            <TD>Autofocus, or set standard focus in low mag mode if there is no focus 
+              calibration there</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl H</TD>
+            <TD>Halt camera acquisition</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl I</TD>
+            <TD>Image information - min/max/mean and SD.</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl L</TD>
+            <TD>Acquire image with Preview parameters</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl M</TD>
+            <TD>Start a montage</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl O</TD>
+            <TD>Open old image file</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl P</TD>
+            <TD>Open camera parameter dialog box</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl R</TD>
+            <TD>Acquire image with Record parameters</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl S</TD>
+            <TD>Save image to file</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl T</TD>
+            <TD>Acquire image with Trial parameters</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl V</TD>
+            <TD>Acquire image with View parameters</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl Enter</TD>
+            <TD>Runs the script when editing in a script editor window.</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Space bar</TD>
+            <TD>Stop or restart continuous image acquisition, or repeat last single image 
+              shot.</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Backspace</TD>
+            <TD>Delete selected Navigator item(s) in Edit mode.</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Esc</TD>
+            <TD>Stop camera acquisition and any running tasks.</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">F11</TD>
+            <TD>Invert contrast of currently displayed image (does not change underlying 
+              data).</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">F12</TD>
+            <TD>Show the currently displayed image in false color</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift-F1</TD>
+            <TD>Will allow you to click on an item and open help for it.</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl Fn</TD>
+            <TD>Run script n, n = 1 to 10, if the key has not been assigned to a specific script,<br />
+              or run the script to which the key is mapped with <a href="menu_script.htm#hid_script_mapfunctionkey">
+                Map Function Key</a> in the Script menu.
+            </TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift A</TD>
+            <TD>Toggle Acquire state of Navigator items between first and second press of Shift 
+              A</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl-Shift A</TD>
+            <TD>Toggle Acquire state of all Navigator items</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift B</TD>
+            <TD>Binned FFT</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift C</TD>
+            <TD>Center beam by finding edges in current image</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift D</TD>
+            <TD>Delete Navigator points between first and second press of Shift D</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift E</TD>
+            <TD>Autocenter beam by taking an image using preset parameters</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift F</TD>
+            <TD>FFT</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift H</TD>
+            <TD>Toggle the display of the crosshairs in the image window</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift I</TD>
+            <TD>Set intensity</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift L</TD>
+            <TD>Toggle live FFT (for continuously acquired images)</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift M</TD>
+            <TD>Move beam to center marker point</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl-Shift M</TD>
+            <TD>Start or stop movie through tilt series stack window</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift N</TD>
+            <TD>Set up new file at item between first and second press of Shift N</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift O</TD>
+            <TD>Find holes in maps between first and second press of Shift O</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift P</TD>
+            <TD>Set alignment shift of image in buffer A to bring marker point to center of 
+              field, equivalent to right-mouse drag;<br />
+              works with marker point outside the image.</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift R</TD>
+            <TD>Read an image from file</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl-Shift R</TD>
+            <TD>Resize the main image window to fill the SerialEM frame.</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift S</TD>
+            <TD>Toggle side-by-side image and FFT windows</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift T</TD>
+            <TD>Set up tilt series between first and second press of Shift T</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift V</TD>
+            <TD>Toggle drawing of Navigator items between first and second press of Shift V</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Shift X</TD>
+            <TD>Toggle the check box in Image Display control panel that controls display of 
+              &#39;Extra info&#39;</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD colSpan="2">&nbsp;&nbsp;&nbsp;&nbsp; The keys in the 6-key cluster above the 
+              arrow keys do the following:</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">PageUp</TD>
+            <TD>display the previous occupied buffer (a lower letter).</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">PageDn</TD>
+            <TD>display the next occupied buffer (a higher letter).</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Home</TD>
+            <TD>display buffer A, or the first occupied buffer.</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">End</TD>
+            <TD>display the last occupied buffer (highest letter).</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Insert</TD>
+            <TD>display the buffer that is being autoaligned to.</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Delete</TD>
+            <TD>display the buffer that is being read into from file.</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">&lt;</TD>
+            <TD>Decrease step size for moving beam with Shift - arrow keys</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">&gt;</TD>
+            <TD>Increase step size for moving beam with Shift - arrow keys</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl comma</TD>
+            <TD>Decrease increment for changing percent C2/C3/IA with Ctrl up/down arrows</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl period</TD>
+            <TD>Increase increment for changing percent C2/C3/IA with Ctrl up/down arrows</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl &lt;</TD>
+            <TD>Decrease speed of movie through tilt series stack window</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD width="85">Ctrl &gt;</TD>
+            <TD>Increase speed of movie through tilt series stack window</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD colSpan="2">&nbsp;&nbsp; The four arrow keys will pan the image by small steps 
+              if it is zoomed bigger than the window.</TD>
+          </TR>
+    </basefont>
+          <TR VALIGN="top">
+            <TD colSpan="2">Shift and an arrow key will move the beam by a small step.</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD colSpan="2">Ctrl and up-arrow or down-arrow will increase or decrease percent 
+              C2/C3/IA by an increment.</TD>
+          </TR>
+          <TR VALIGN="top">
+            <TD colSpan="2">The increments and operations for intensity change and beam 
+              movements are the same as<br />
+              those applied through the <a href="hidd_remotecontrol.htm">Microscope Control Panel</a>.</TD>
+          </TR>
+    </TBODY></TABLE>
+  </BODY>
+</HTML>
