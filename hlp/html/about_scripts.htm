@@ -1,0 +1,1274 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+  <HEAD>
+    <TITLE>About Scripts</TITLE>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <style type="text/css"> <!-- BODY { font-family:"Arial" } TD { font-size:16 } 
+      .style1
+      {
+        width: 100%;
+      }
+      .style2
+      {
+        width: 130px;
+      }
+      .style3
+      {
+        font-weight: bold;
+      }
+      .style4
+      {
+        width: 666px;
+      }
+  --></style>
+  </HEAD>
+  <BODY BGCOLOR="#ffffff" TEXT="#000000">
+    <basefont size="2">
+    <P><A NAME="about_scripts"></A><B><FONT size="3">About Scripts</FONT></B></P>
+    <P>
+    <A HREF="#intro">Introduction</A><br>
+    <A HREF="#variables">Using Variables</A><br>
+    <A HREF="#arrayVars">Array Variables</A><br>
+    <A HREF="#arithmetic">Arithmetic Expressions</A><br>
+    <A HREF="#ifElseEndif">IF, ELSEIF, ELSE, ENDIF, BREAK and CONTINUE Statements</A><br>
+    <A HREF="#labels">Labels and SKIPTO Statements</A><br>
+    <A HREF="#functions">Defining and Calling Functions</A><br>
+    <A HREF="#tryCatch">Error Handling and TRY - CATCH - ENDTRY Blocks</A><br>
+    <A HREF="#examples">Advanced Examples</A><br>
+    <A HREF="#Python">Scripting with Python</A><br>
+    </P>
+    <P><A NAME="intro"></A><B>Introduction</B></P>
+    <P>A script is a sequence of commands that SerialEM can execute. A script can perform 
+      all of the individual actions involved in acquiring a tilt series, such as 
+      tilting, autofocusing, autoaligning, and saving images. In addition, there are 
+      many commands for other actions such as moving the stage or changing 
+      magnification or defocus.
+      Most of this document describes how to use SerialEM&#39;s built-in scripting 
+      language.&nbsp; Scripts can also be written in Python if you have a Python 
+      module for SerialEM and a matching Python installation is on the system 
+      path.</P>
+    <P>Scripts were called 'macros' until SerialEM 3.6.&nbsp; You may still see the 
+      term 'macro' used in various places, or in older scripts, or in the source code.</P>
+    <P>Scripts can automatically repeat themselves and they can contain internal loops 
+      that are executed a specified number of times. One script can call another like 
+      a subroutine; when the second script finishes, the next command in the calling 
+      script will be run.&nbsp; Functions can also be defined and called, but in a 
+      more flexible fashion than calling a script. There can also be IF statements for conditionally executing 
+      some statements. Another kind of structure is a TRY-CATCH block for handling 
+      errors that occur.&nbsp; Loops, IFs, and TRYs together may be nested to 40 levels deep and 
+      calls may be nested to 40 levels deep. A script can also contain a statement at 
+      its end to switch to running another script, but this is not allowed in a script 
+      called by another script.</P>
+    <P>The commands are typed into a <A HREF="hidd_macro.htm">Script Editing Window</A>, 
+      which can be opened either from the Script menu or by holding down the Ctrl key 
+      while pressing an enabled script button in the <A HREF="hidd_camera_macro.htm">Camera 
+        &amp; Script Control Panel</A> or in the toolbar that can be opened from the 
+      Script menu. 
+      </P>
+    <P>One command is entered per line, but a long command can be continued onto 
+      multiple lines by ending each line but the last with a backslash (\) after a 
+      space.  However, the combined line is limited to 60 space-separated items.&nbsp; 
+        (This feature was new in SerialEM 3.7; if there is any chance 
+      that someone would try to run your script on an earlier version, you should 
+      include the command<br />
+&nbsp;&nbsp; Require 201<br />
+      somewhere in the script, or 
+      replace whatever is listed on an existing 'Require' statement with '201'.)</P>
+    <P>Blank lines are ignored.&nbsp; Lines whose first non-blank character is '#' are  treated as
+      comments and ignored.&nbsp; Comments can also usually be placed after the command on a line, starting with 
+      # after a space; except when the command treats the remainder of the line past a 
+      certain point as a single string.&nbsp; As of SerialEM 3.8, multiline comments can be 
+      enclosed in /* ... */, similar to some programming languages (C/C++), but with 
+      more restrictions.&nbsp; Specifically, 1) the opening &#39;/*&#39; must be the first 
+      non-white-space on a line; 2) although the ending &#39;*/&#39; can appear anywhere on a 
+      line, all text after it will be lost, so effectively it should be at the end of 
+      a line or on a line of its own.&nbsp; These comments may not be nested.&nbsp; A 
+      single line with /*... */ is not accepted in SerialEM 3.8 but is in 4.0.</P>
+    <P>Scripts can be run from the Script menu, from the <A HREF="hidd_camera_macro.htm">Camera 
+        &amp; Script Control Panel</A>, or from the Script toolbar. In addition, CTRL F1 through CTRL F10 are hotkeys for 
+      running the first 10 scripts. A script will stop running if various conditions 
+      specified in the <A HREF="hidd_macrocontrol.htm">Script Controls dialog box</A> are 
+      not met, such as the minimum number of counts in an image.</P>
+    <P>When a script is started, the program will first check through the script, and 
+      through any other scripts that it calls. It will check that the script(s) contain 
+      defined commands, that loops and IF blocks are properly nested and terminated, 
+      and that various commands have the required entries after them. If it finds an 
+      error at this phase, it will report the error along with a statement that 
+      nothing has been executed. Only some types of errors are found at this stage; 
+      other errors will not be found until the bad statement is reached during 
+      execution.</P>
+    <P>A script can define a name that will be displayed in several places: on the 
+      title bar of the editing window, in the Camera and Script Control Panel when one of 
+      the script running buttons is dialed to that script, in the script toolbar, and in 
+      the Run submenu of the Script menu. The name should be short to fit into the 
+      script buttons. It can contain spaces.&nbsp; A longer name can be defined to 
+      display in the Run submenu. When a name is 
+      first added to a script, it will appear after some action is taken with the 
+      script.</P>
+    <P>Scripts will be saved when Settings are saved, and when a settings file is 
+      loaded, the scripts in that file will replace all of the scripts already in the program.</P>
+    <P><A NAME="variables"></A><B>Using Variables</B></P>
+    <P>Variables can be defined in scripts and some arithmetic can be done in a line 
+      that defines a variable. There are a variety of different kinds of variables: 
+        regular ones defined on a line with an equals sign; persistent ones defined on a 
+        line with &#39;:=&#39; which will persist from one script run to another; loop index 
+        variables defined in a LOOP or DOLOOP statement; local ones that are defined only within a 
+        function or called script; variables set when values are reported with commands 
+        starting with &#39;Report&#39; and many others; regular or 
+      persistent string variables that are defined on a line with &#39;@=&#39; or &#39;:@=&#39;, 
+      respectively; and variables with one- or two-dimensional arrays. A variable can be 
+      used in any command by putting a '$' in front of the variable name; all 
+      commands are scanned first to substitute the values of variables.&nbsp; However, the 
+        variable name is used without the &#39;$&#39; in numerous commands that operate o
+        n the variable itself. A variable 
+      can be embedded in a text string, such as for opening a file, without needing to 
+      be separated by spaces from the rest of the string.&nbsp; Note that 
+      like commands, variables are not case-sensitive and can be referred to as 
+      '$Name', '$name', '$NAME', etc.</P>
+    <OL>
+        <LI>
+      A regular variable can be defined with an expression of the form 'Name = 
+      value'. In general, everything in such an expression must be separated by 
+      spaces. There must be spaces between the name and the equals, and between the 
+      equals and the value. The value can consist of an arithmetic expression, which 
+      is processed and reduced to a single value (see below). Only the first value or 
+      word of text after the equals sign is stored as the value; additional text is 
+      ignored. An existing variable can be given a new value, but it must be assigned 
+      to in the same way; i.e., with '=' for a regular variable or ':=' for a 
+      persistent variable.
+        If the value is text rather than a number, such as a filename, its case is 
+        preserved only as of SerialEM 4.6.0 (Sept. 10, 2016); before that, the text was 
+        converted to upper case.&nbsp; If you rely on case being preserved in variable 
+        assignments and there is some chance of your script being shared and tried on 
+        earlier versions of SerialEM, you should include a line<br />
+&nbsp;&nbsp; Require keepcase<br />
+        somewhere in your script.</LI>
+        <LI>
+      A persistent variable can be defined with an expression of the form 'Name := 
+      value'. The &#39;ClearPersistentVars' command can be used to remove all persistent 
+      variables, or an individual variable can be cleared by leaving out the value, 
+      as in 'Name :='.&nbsp; The &#39;NewArray&#39; and &#39;New2DArray&#39; commands also 
+      the variable that they create to be defined as persistent.
+      <LI>
+        A regular or persistent variable can be defined with an arbitrary string using an 
+        expression of the form 'Name @= string including everything else on the line' or 
+          'Name :@= string', respectively.&nbsp; Variables will be substituted but the text
+           on the right will not be evaluated in any other way, and the entire text after 
+          the '@=' will be assigned to the variable.&nbsp; This would be useful for preserving
+           spaces in a filename that has been defined by the user, or for setting a variable
+           with a message to be printed.
+      <LI>
+      A loop index can be defined by adding an unused variable name after the number 
+      on a LOOP line, or by using the DOLOOP statement, which always includes an index variable. 
+        The variable on a LOOP line will have a value from 1 through the loop count; the variable
+           for a DOLOOP will run from the starting to the ending values specified on the line. 
+        This variable is maintained by the program and cannot be assigned to.&nbsp; It 
+          becomes undefined after the loop ends and can then be reused as a 
+      loop index or defined variable.
+      <LI>
+        Other than loop indexes, all variables are &#39;global&#39; 
+        by default, which means that 
+        they can be accessed or reassigned from any script or function, regardless of 
+        where they are first created.&nbsp; Local variables that are accessible only 
+        within the script or function where they are defined can be created with the 
+        command<br />
+&nbsp;&nbsp; LocalVar varName1 varName2 varName3 ...<br />
+        The listed variables will not be seen as defined and cannot be changed in any 
+        other functions or scripts, including functions in the same script.&nbsp; They 
+        will become undefined when returning from function or script.&nbsp; They must 
+        not already exist as global variables created in the current function or script.&nbsp; 
+        If the variable name has been defined elsewhere, the local copy will be kept 
+        separate and not affect the global value.&nbsp; Loop indexes can also be made 
+        local with the 'LocalLoopIndexes' command.&nbsp; The &#39;NewArray&#39; and 
+          &#39;New2DArray&#39; commands also allow the variable that they create to be defined as local.<LI>
+        When a 'Report...' command is used, the values reported are generally assigned to 
+        variables named 'ReportedValue1', 'ReportedValue2', and so on up to 6, as well 
+        as to shorter variables named 'RepVal1', etc.&nbsp; This assignment can be 
+        assumed when the command documentation is silent about it.&nbsp; Some other commands 
+        set these variables as well; in these cases the command documentation should 
+        specify what is set.</LI>
+      <LI>
+        For almost all &#39;Report...&#39; commands, and a few others that set &#39;ReportedValue&#39; 
+        variables, one or more variable names can be placed at the end of the command, 
+        and the reported values will also be assigned directly to those variables.&nbsp; 
+        This particularly useful for saving values that need to be restored later.&nbsp; 
+        There need not be a variable provided for every value being reported.&nbsp; For 
+        example<br />
+&nbsp; CameraProperties sizeX sizeY<br />
+        will assign the X and Y size of the current camera to &#39;sizeX&#39; and &#39;sizeY&#39; as 
+        well as to the regular &#39;ReportedValue&#39; variable, and assigns a third output, the 
+        RotationAndFlip property, only to &#39;RepVal3&#39; and &#39;ReportedValue3&#39;.&nbsp; Note 
+        these points:<br />
+&nbsp;*&nbsp; &#39;Report...&#39; commands will assign to listed variables unless the command 
+        documentation says &#39;No optional assignment to variable.&#39;&nbsp; These will 
+        generally be commands with optional entries.<br />
+&nbsp;*&nbsp; Some commands that take optional entries will assign to listed variables, 
+        but the optional entry is required in order for this to work.&nbsp; These will 
+        generally be commands that take a buffer letter, where it is easy for the 
+        program to tell if you have omitted the letter and listed a variable instead.&nbsp; 
+        The command documentation will say &#39;Values can be assigned to variables after a 
+        buffer letter.&#39;<br />
+&nbsp;*&nbsp;&nbsp; Commands other than &#39;Report...&#39; commands will not assign to listed 
+        variables unless the command documentation says so, such as with &#39;Values can be 
+        assigned to variables at end of command.&#39;<br />
+&nbsp;*&nbsp;&nbsp; If you use this feature and there is any possibility that the script 
+        will be distributed and possibly run on earlier versions of SerialEM, you should 
+        include the command<br />
+&nbsp;&nbsp; Require variables1<br />
+        somewhere in your script.&nbsp;&nbsp; Earlier versions will not pay any attention 
+        to variables after commands and will just not work correctly, so this command is 
+        a good way to catch the problem.&nbsp; (This feature was added to the 3.6.0 beta 
+        version on about March 10, 2016).</LI>
+        <LI>
+            Variable names should not match the names of scripting control commands (like 
+            &#39;Loop&#39;) or arithmetic functions (like &#39;SQRT&#39;).&nbsp; When such a &#39;reserved&#39; name 
+            is used on the left side of an assignment statement, the script will fail during 
+            initial checking.&nbsp; Otherwise it will run, but if such a variable name is 
+            assigned to by a command, such as in the mechanism just described, the program 
+            will print a warning in the log.&nbsp; The list of reserved names can be seen in
+            <a href="https://bio3d.colorado.edu/SerialEM/OpenSerialEM/MacroProcessor.cpp">
+            MacroProcessor.cpp</a> at the top of the class constructor, 
+            CMacroProcessor::CMacroProcessor(), in the arrays <em>tmpOp1</em>, <em>tmpOp2</em>, 
+            and <em>keywords</em>.</LI>
+    </OL>
+    <P><A NAME="arrayVars"></A><b>Array Variables</b></P>
+    <P>Variables can also be set to an array of values, and individual values can be 
+      accessed by their index in the array.&nbsp; To assign an array to a regular or 
+      persistent variable, enclose the value in curly braces, &#39;{&#39; and &#39;}&#39;, for 
+      example:<br />
+&nbsp;&nbsp;&nbsp; exposures = {0.5 1.0 1.5 2.0}<br />
+      Space between the &#39;{&#39; or &#39;}&#39; and the values is optional.&nbsp; Variables can be 
+      included in the list of values.&nbsp; Some arithmetic expressions can also be 
+      included, provided that each element requiring evaluation is enclosed in 
+      parentheses.&nbsp; For example:<br />
+&nbsp;&nbsp;&nbsp; exposures = {$base ($base + 0.5) ($base + 1.0)}</P>
+    <P>These values can then be accessed with &#39;$exposures[index]&#39;, where the index is 
+      numbered from 1.&nbsp; The index can be a variable; it can even be an indexed 
+      array variable; but no arithmetic can be done inside the brackets before SerialEM 3.8 
+        &nbsp; As of that version, simple arithmetic can be done, with a
+         minor and a major restriction:&nbsp; 1) only parentheses and the operators
+         &#39;+&#39;, &#39;-, &#39;*&#39; and &#39;/&#39; are allowed; 2) there can be no 
+        spaces within the brackets.&nbsp; Yes, this is the opposite of arithmetic elsewhere,
+         which requires spaces between all operators and values.&nbsp; With a space within 
+        brackets, the program will split opening and closing brackets between words and complain
+         about unmatched brackets.&nbsp; If you want the convenience of arithmetic within 
+        subscripts, you will have to remember this rule.</P>
+      <P>The 
+      index must be close to an integer and between 1 and the number of elements in 
+      the array.&nbsp; Thus,
+      <br />
+&nbsp;&nbsp; $exposures[2]<br />
+&nbsp;&nbsp; $exposures[$loopInd]<br />
+&nbsp;&nbsp; $exposures[$crossInd[$loopInd]]<br />
+&nbsp;&nbsp; $xShift[($iy-1)*$nx+$ix]<br />
+      are all legal, as long as &#39;crossInd&#39; is itself an array with enough elements.&nbsp; 
+          The last expression is the standard way to access element ix,iy of two-dimensional data 
+          stored in a one-dimensional array, where nx is the dimension of the data in X.</P>
+    <P>&nbsp;The number of elements can be obtained by using &#39;$#&#39; instead of &#39;$&#39; in 
+      front of the array name, such as &#39;$#exposures&#39;.</P>
+      <P>Two dimensional (2D) arrays are also possible; they consist of a set of rows, each 
+          row being an independent array with its own size.&nbsp; Unlike one-dimensional arrays,
+           which can be created by assignment or with the 'NewArray' command, 2D arrays can be
+           created only by the 'New2DArray' command.&nbsp; This command can be used either to 
+          create an empty array, which you would add rows to with the 'AppendToArray' command,
+           or to set up an array with a specified number of rows and values on each row, initialized to 0's.&nbsp; 
+        The number of rows in a 2D array is available by using &#39;$#&#39; in front of the 
+        variable name, while the number of elements in a row is available by specifying 
+        the row number, as in &#39;$#shifts[2]&#39;.</P>
+      <P>Individual elements of a 2D array are accessed with two subscripts, as in
+           $xShift[$iy][$ix].&nbsp; The first subscript specifies the row, and the second
+           the element within the row.&nbsp; An expression with one subscript refers to the
+           entire row of the 2D array.</P>
+    <P>A 1D array, or one row of a 2D array, can be made larger with the 'AppendToArray' 
+        command, which can either a single element or a set of values to the array.&nbsp; 
+        An alternative method is to use the array or row in an array assignment with additional 
+      values.&nbsp; Thus:<br />
+&nbsp;&nbsp;&nbsp; exposures = {$exposures ($base + 1.5)}<br />
+      would add one element to a 1D array.&nbsp; However, this method is not restricted 
+      to add one element at the end; it can be used to add multiple elements or add 
+      elements at the front of the array.&nbsp; If the value expression contains other 
+      arrays, they will be added in their entirety, thus allowing array to be 
+      concatenated.&nbsp;&nbsp; An expression like &#39;$exposures&#39;, i.e., an array variable not 
+      followed by an index, should be used only in assignments to new arrays, 'AppendToArray', and in 
+      the Echo command and its variants.&nbsp; 
+      The value of this expression actually consists of the elements separated by 
+      newlines, which are turned into spaces by Echo but make the variable not useful in other contexts.</P>
+    <P>Once an array is defined, individual elements can be assigned to by placing an 
+      index after the variable name.&nbsp; This index can be a constant, a variable, 
+      or an indexed array variable.&nbsp; For example<br />
+&nbsp;&nbsp;&nbsp; exposures[2] = 4<br />
+&nbsp;&nbsp;&nbsp; exposures[$loopInd] = $base<br />
+&nbsp;&nbsp;&nbsp; exposures[$crossInd[$loopInd]] = 1.5<br />
+&nbsp;&nbsp;&nbsp; xShift[$ix][$iy] = 0.87<br />
+&nbsp;&nbsp;&nbsp; xShift[$ix] = {-1.5 -0.75 0. 0.75 1.5}<br />
+      are all legal as long as the 
+        index variables have appropriate values.&nbsp; The last example is of an array 
+        being assigned to a row of a 2D array; the array on the right replaces the previou
+        s row entirely.&nbsp; Finally, 
+      the item being assigned to one array element can itself be an array variable or 
+      an array expression in &#39;{ }&#39;; the sequence of elements will replace the one 
+      being assigned to and the array size will increase accordingly.&nbsp; To just insert
+         an array or value after an element without replacing that element, use it on both sides as in:<br />
+      &nbsp;&nbsp;&nbsp; exposures[6] = {$exposures[6] 0.9 1.1 1.3}</P>
+    <P>Arrays of strings can be created in several ways.&nbsp; First, a string 
+      assignment can contain embedded newlines (&#39;\n&#39;), as in <br />
+      &nbsp;&nbsp;&nbsp; message @= The first line\nThe second line\nA final line<br />
+      which will become an array of 3 strings (simply by converting the '\n' to the newline
+      character that separates array elements).  Second, you can define an array with quoted
+      strings after giving the 'ParseQuotedStrings' command, as in<br />
+      &nbsp;&nbsp;&nbsp; messList = { 'The first message' 'The second message' \<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      'A third kind of error'  'And the last message' }<br />
+      Finally, you can start an array and add lines to it one by one with AppendToArray.&nbsp; SerialEM
+      4.0 contains several changes to prevent both a string assignment and the assignment of an array
+      of quoted strings from being broken into words and triggering an error at ~55 words; 
+      instead, the limit is ~55 strings.
+      </P>
+    <P>If you use arrays and there is any possibility that the script will be 
+      distributed and possibly run on earlier versions of SerialEM, you should include 
+      the command<br />
+&nbsp;&nbsp; Require arrays<br />
+        somewhere in your script to keep it from being used on versions that do not 
+      support arrays.&nbsp; If you use arithmetic in subscripts, you should include<br />
+&nbsp;&nbsp; Require 202<br />
+      instead.  If you use embedded newlines in a string assignment, want to assign a string
+      with more than 55 words, or define an array of quoted strings with more than 55 words 
+      (including all continuation lines), you should include <br />
+      &nbsp;&nbsp; Require 204<br />
+      instead.
+    </P>
+    <P><A NAME="arithmetic"></A><B>Arithmetic Expressions</B></P>
+    <P>An arithmetic expression can contain numbers, variables that have numeric 
+      values, the 4 operators '+', '-', '*', and '/', and some arithmetic function names. 
+      Parentheses can also be included for clarity and to control the order of 
+      evaluation.&nbsp; Expressions within parentheses are evaluated separately and 
+      replaced by a single number, working outwards from the deepest set of 
+      parentheses.&nbsp; An expression is scanned first from left to right for "*' and 
+      '/' together; the number to the left and right of an operator are replaced by 
+      the result. Then the expression is scanned from left to right for '+' and '-' 
+      together and those operators are applied. Finally, it is scanned for some 
+      arithmetic function names.&nbsp; The table below lists the functions that take 
+      one or two arguments, which are just the following one or numbers (each possibly 
+      derived from arithmetic operations).&nbsp; Without&nbsp; parentheses, this order 
+      of evaluation means that functions will only work at the beginning of an 
+      expression, and that the function will be taken of the whole remainder of the 
+      expression.&nbsp; Technically, the solution to this restriction is to enclose 
+      the function and its arguments in parentheses, such as
+      <br />
+&nbsp;&nbsp; (ATAN2 $x +1 $y / 2)<br />
+      but the program will also accept the more conventional placement of arguments 
+      within parentheses, as in<br />
+&nbsp;&nbsp; ATAN2 ($x + 1 $y / 2)<br />
+      There must be a space between the function name and the opening parenthesis. 
+        RAND is also available to obtain a random number 
+      between 0 and 1; it takes no arguments and either has to be assigned to a variable 
+      or written as (RAND) to 
+      use in any expressions.&nbsp;&nbsp; Arithmetic can be done in variable assignment 
+      statements, in IF or ELSEIF statements, and in some other statements (see below).</P>
+    <P>Parentheses may be surrounded by spaces or attached to the items that they 
+      enclose.&nbsp; Specifically, one or more left parentheses can be at the 
+      beginning of an item, and one or more right parentheses can be at the end of an 
+      item.&nbsp; For example       <br />
+&nbsp;&nbsp;&nbsp; SIN_((12_+_$var)_/_2) is equivalent to SIN_(_(_12_+_$var_)_/_2)<br />
+      where the underscores represent spaces.&nbsp; Other than this flexibility, there 
+      must be a space between each value and each operator.</P>
+    <table class="style1">
+      <tr>
+        <td class="style3" colspan="2">
+          Arithmetic functions with one argument</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          SQRT</td>
+        <td class="style4">
+          Square root of following number; generates error if it is negative</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          SIN</td>
+        <td class="style4">
+          Sine of following angle in degrees</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          COS</td>
+        <td class="style4">
+          Cosine of following angle in degrees</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          TAN</td>
+        <td class="style4">
+          Tangent of following angle in degrees</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          ATAN</td>
+        <td class="style4">
+          Arc-tangent of following number, between -90 and 90 degrees</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          LOG</td>
+        <td class="style4">
+          Natural logarithm of following number; generates error if it is not positive</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          LOG10</td>
+        <td class="style4">
+          Base 10 logarithm of following number; generates error if it is not positive</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          EXP</td>
+        <td class="style4">
+          Exponential function of the following number (e to the given power)</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          ABS</td>
+        <td class="style4">
+          Absolute value of following number</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          NEARINT</td>
+        <td class="style4">
+          Nearest integer to following number</td>
+      </tr>
+      <tr>
+        <td class="style3" colspan="2">
+          Arithmetic functions with two arguments</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          ATAN2</td>
+        <td class="style4">
+          Arc-tangent of first number divided by second number, between -180 and 180 
+          degrees</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          MODULO</td>
+        <td class="style4">
+          Remainder upon dividing nearest integer to first number by nearest integer to 
+          second one</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          POWER</td>
+        <td class="style4">
+          First following number raised to the power of the second number</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          ROUND</td>
+        <td class="style4">
+          Round first following number to the number of decimal places given by second 
+          number</td>
+      </tr>
+      <tr>
+        <td class="style2">
+            MIN</td>
+        <td class="style4">
+            Minimum of the two numbers</td>
+      </tr>
+      <tr>
+        <td class="style2">
+            MAX</td>
+        <td class="style4">
+            Maximum of the two numbers</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          DIFFABS</td>
+        <td class="style4">
+          Absolute value of difference between the two numbers</td>
+      </tr>
+      <tr>
+        <td class="style2">
+          FRACDIFF</td>
+        <td class="style4">
+          Fractional difference between two numbers: absolute value of difference divided 
+          by maximum of the two absolute values</td>
+      </tr>
+      <tr>
+        <td class="style3" colspan="2">
+          Output formatting function 
+          with two arguments</td>
+       </tr>
+       <tr>
+      <td class="style2">
+          FORMAT</td>
+        <td class="style4">
+          The first entry is a C-style formatting string ending in one of d, e, E, f, g, G, x or X; the 
+          second entry is a value to be formatted the given way.&nbsp; For floating formats, the 
+          string can have the form 'w.pc', where 'w' is the minimum field width, 'p' is the 
+          precision (number of decimal places, or number of digits for g or G), and 'c' is the conversion
+           letter (e, E, f, g, or G).&nbsp; 'w' and 'p' are both optional; the string can be of the form 'wc', '.pc', 
+          or just 'c'.&nbsp; For decimal and hexadecimal formats (d, x, or X), the allowed form is 'wc'.&nbsp; A leading 0 
+          will give a string zero-padded on the left (e.g., 03d will output 3 digit numbers for making
+          filenames that list sequentially).&nbsp; A string with a hexadecimal number can be converted to decimal
+          form by starting it with '0x', as in 'FORMAT d 0xb3ef'. &nbsp; Function added in 4.2, 12/15/23.
+        </td>
+      </tr>
+    </table>
+    <P>
+      As of SerialEM 3.7, arithmetic expressions can be used in a wide 
+      variety of commands, in addition to variable assignments and conditional 
+      expressions.&nbsp; Each arithmetic expression will evaluate to one numeric argument to 
+      the command.&nbsp; An expression can contain parentheses and be enclosed in 
+      parentheses; the latter is a good idea for clarity in this situation.&nbsp; The 
+      spaces around parentheses are optional, as just described, but there must be 
+      space between operators and values.&nbsp; An example of such a command is:<br />
+&nbsp;&nbsp;&nbsp; SetImageShift ($baseX + $deltaX) ($baseY + $deltaY)<br />
+      Virtually all commands starting with 'Set' allow arithmetic expressions.&nbsp; 
+      All other commands allowing them are listed in
+      <A HREF="script_commands.htm#arithForArgs">Commands Allowing Arithmetic Expressions for Arguments</A>.<br>
+
+    <p>
+
+      Older versions of the program will probably convert most components of the 
+      expression to zeros instead of giving an error.&nbsp; If there is any chance 
+      that someone would try to run your script on an earlier version, you should 
+      include the command<br />
+&nbsp;&nbsp; Require evalargs<br />
+      somewhere in the script, or add 'evalargs' to an existing 'Require' statement.</p>
+    <P><A NAME="ifElseEndif"></A><B>IF, ELSEIF, ELSE, ENDIF, BREAK and CONTINUE Statements</B></P>
+    <P>An IF statement is used to start a block ending in ENDIF, in which statements 
+      are executed conditionally on the truth of the expression in the IF statement. 
+      The IF statement can contain one or more comparisons between two numbers, 
+      joined by the logical operators AND or OR. Each numerical comparison is 
+      referred to as a 'clause' (including in error messages). The format of the IF 
+      statement is thus:</P>
+    <P>&nbsp;&nbsp;&nbsp; if clause1 logical_operator clause2 logical_operator clause3 ...</P>
+    <P>where each clause consists of:</P>
+    <P>&nbsp;&nbsp;&nbsp; expression1 comparison_operator expression2</P>
+    <P>Here, each expression may be an arithmetic expression with multiple components, as long as 
+      it evaluates to a single number.&nbsp; The comparison operator occurs between two values 
+      and is one of '&lt;', '&gt;', '&lt;=', '&gt;=', '==', and '!=' (the latter two 
+      test for equality and non-equality). If the statement is true, then following 
+      lines are executed until an ELSE or ELSEIF is encountered, if any, at which 
+      point lines are skipped until the ENDIF. If the statement is false, following 
+      lines are skipped until either an ELSEIF, an ELSE, or an ENDIF is encountered.
+    </P>
+    <P>The format of the logical expression in an ELSEIF statement is the same as that 
+      in an IF statement. When an ELSEIF is encountered and no previous test in the 
+      IF block has been satisfied, then the expression is evaluated and the same 
+      actions are taken as for an IF statement.</P>
+    <P>Just as for an arithmetic expression, parentheses are allowed for grouping the 
+      logical expressions and controlling how they are evaluated.&nbsp; The deepest 
+      set of parentheses containing a logical operator is evaluated first and replaced 
+      by a simple true or false clause, and evaluation works outward from there. 
+      Within parentheses or in their absence, a logical expression 
+      is evaluated from left to right. If there are more than two clauses, a 
+      cumulative truth value on the left is combined with the truth value on the 
+      right for each logical operator. For example, for<BR>
+      &nbsp; &nbsp;$A &lt; $B OR $A &lt; 12 AND $I == 5<BR>
+      the truth of whether A &lt; B or A &lt; 12 is determined and ANDed with whether 
+      I is 5.&nbsp; As programmers have learned over the years, relying on the order 
+      of evaluation in complex expressions is prone to error, so just use parentheses.<br />
+&nbsp; &nbsp;($A &lt; $B OR $A &lt; 12) AND $I == 5<br />
+      makes it clear what is happening, and<br />
+&nbsp; &nbsp;$A &lt; $B OR ($A &lt; 12 AND $I == 5)<br />
+      gives the different result that a person used to AND having precedence over OR 
+      would expect.</P>
+    <P>A common use of IF statements would be for loop control using the BREAK, 
+      CONTINUE, or SKIPTO statements. BREAK causes termination of the innermost loop being 
+      executed; the script then continues with statements after the next ENDLOOP. 
+      CONTINUE causes statements to be skipped to the end of the innermost loop, but 
+      the next iteration of the loop is then run, if any.</P>
+    <P><A NAME="labels"></A><b>Labels and SKIPTO Statements</b></P>
+    <P>The SKIPTO statement can be used to jump ahead to a location defined by a 
+      label.&nbsp; A label is the only item on a line and ends in a colon; any 
+      character string not starting with $ is allowed. The SKIPTO statement includes 
+      the label without the colon.&nbsp; For example,<br />
+&nbsp;&nbsp;&nbsp; if $error &gt; 0<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SkipTo Cleanup<br />
+&nbsp;&nbsp;&nbsp; endif<br />
+&nbsp;&nbsp;&nbsp; ......<br />
+&nbsp;&nbsp;&nbsp; Cleanup:<br />
+&nbsp;&nbsp;&nbsp; ......</P>
+    <P>The SKIPTO can be used to jump forward within a loop or IF block, but it cannot 
+      be used to jump into a different loop, a different IF block, or even a different 
+      ELSE/ELSEIF section of the same IF block.&nbsp; SKIPTO statements would be most 
+      useful for breaking out of multiple loops at once, for skipping over substantial 
+      numbers of lines where an IF statement does not seem suitable.&nbsp; SKIPTO is like GOTO in older 
+      programming languages, which is disapproved of for good reasons.&nbsp; It is 
+      thus recommended that you use it only when other control constructs would be 
+      clumsy and result in a script that is harder to follow.&nbsp; For example, if you 
+      have commands to restore initial settings that must be run from multiple places 
+      before exiting, it is preferable to put those in a function instead of using 
+      SKIPTO.</P>
+    <P><A NAME="functions"></A><b>Defining and Calling Functions</b></P>
+    <P>It is possible to define named functions within scripts.&nbsp; These functions 
+      must begin with <i>Function</i>, end with <i>EndFunction</i>, and 
+      occur after any non-function commands in a script.&nbsp; (Commands after an <i>
+      EndFunction</i> will not be run).&nbsp; The Function statement includes the name 
+      of the function, which must be all one word without spaces, two optional entries 
+      for the number of numeric arguments and whether there is a string argument, and 
+      optional variable names by which the arguments can be referenced within the 
+      function.<br />
+&nbsp;&nbsp;&nbsp;&nbsp; Function FunctionName #_of_numeric_args 1_if_string_arg 
+      argName1 argName2 ...<br />
+      Any integer other than a 0 in the last position indicates that there is a 
+      string argument.&nbsp; If any variable names are entered, they must be preceded 
+      by both of the numeric values.&nbsp; There need not be as many variable names as 
+      arguments. </P>
+    <P>It is possible to pass all of the arguments as strings instead of numbers by 
+      giving the command &#39;FuncsTakeAllStringArgs&#39;.&nbsp; In this case, it does not 
+      matter whether the first value is the total number of arguments and the second 
+      value is 0, or the first value is the total minus 1, and the second is 1.&nbsp; 
+      With this command, there are two ways to pass multi-word strings to a function.&nbsp; 
+      Each string can be explicitly assigned to a string variable using &#39;@=&#39;, and then 
+      the string variables can be included in the function call with the leading &#39;$&#39; 
+      for each, but <em>without</em> any quotes around them.&nbsp; Alternatively, the 
+      command &#39;ParseQuotedStrings&#39; can be used, and then quoted strings can be used 
+      directly as the arguments in the function call, or they can be assigned to 
+      variables, or included in a array variable, without using &#39;@=&#39;.&nbsp; In the 
+      latter case, a variable such as &#39;var&#39; can be passed as an argument by referring 
+      to it as &#39;$var&#39; <em>including</em> the quotes around it.&nbsp; A variable 
+      reference surrounded by quotes is substituted by its value but kept as a single 
+      entity that can be assigned as an argument.</P>
+    <P>There are two implications of passing arguments as strings instead of numbers: 
+      1) if there are trailing zeros on the value being passed (e.g., &#39;2.7000&#39;), they 
+      are stripped when storing as a number (&#39;2.7&#39;) but not when passed as a string; 
+      2) if a Python script is run from the function and uses &#39;GetVariable&#39; to get one 
+      of the arguments, it will receive a string when they are passed as strings and a 
+      number otherwise.</P>
+    <P>Like script names, function names are case sensitive.&nbsp; 
+      There is no limit to the number of functions in a single script, although they 
+      must all have distinct names. The same name can be used for functions in 
+      different scripts; however, if this is the case, functions must be called with 
+      the script name or number as shown next.</P>
+    <P>A function is called with <i>CallFunction</i>, followed by the name of the 
+      function, the initial numeric arguments if any (or string arguments, if 
+      &#39;FuncsTakeAllStringArgs&#39; is used), then the string argument if any.&nbsp; 
+      The string argument can include spaces; all text after the last initial argument is 
+      used for the string argument.&nbsp; For example, for a function defined as<br />
+&nbsp;&nbsp;&nbsp; Function AlignWithBuffer 1 1<br />
+      the call could be<br />
+&nbsp;&nbsp;&nbsp; CallFunction AlignWithBuffer $ifNeedImage $buffer<br />
+      where the two variables would indicate whether a new image is needed and what 
+      buffer letter to align with.&nbsp; If AlignWithBuffer occurs in more than one 
+      script, and the one in script 15 whose name is &#39;Many Funcs&#39; is intended, the call 
+      would need to be either<br />
+&nbsp;&nbsp;&nbsp; CallFunction 15::AlignWithBuffer $ifNeedImage $buffer<br />
+      or<br />
+&nbsp;&nbsp;&nbsp; CallFunction Many Funcs::AlignWithBuffer $ifNeedImage $buffer<br />
+      Notice that it can handle spaces in the script name but not the function name.&nbsp; 
+      However, as of SerialEM 3.7, if a function occurs in the current 
+      script as well as in other ones, the function in the current script will be used 
+      when there is no script number or name in front of the function name.</P>
+    <P>Inside the function, the arguments are defined as regular variables: either the 
+      variables listed at the start of the function, or &#39;argVal1&#39;, 
+      &#39;argVal2&#39;, etc.&nbsp; If you listed fewer variable names than arguments, 
+      the last arguments will be assigned to &#39;argVal&#39; variables with the same numbers 
+      as they would have had if no variables were listed.&nbsp; The arguments are actually optional 
+      when calling a function, so if a 
+      numeric argument is not supplied in the call, the corresponding variable is 0, 
+      and a string variable will be empty if the string argument is not supplied.&nbsp; 
+      The number of arguments actually supplied in the call is assigned to the 
+      variable &#39;numCallArgs&#39;. As of SerialEM 3.7, this variable and the 
+      arguments are all created as local variables, which means they are not 
+      accessible if this function calls another script or function (which gets its own 
+      argument variables), they will not be lost if the function calls another 
+      function, and they become undefined when returning from a function.&nbsp; As mentioned above, all 
+      other variables are 
+      global by default: variables defined by the calling script are available 
+      within a called function or script, and variables defined within a function or 
+      script are retained when it returns.</P>
+    <P>The 'Return' command can be used to return from a function before its end, and 
+      also (as of SerialEM 3.9, 4/28/21) can be used to pass up to 6 return values in 
+      the <em>reportedValue</em> variables.&nbsp; A script relying on this feature 
+      that might be run on an earlier version should include the the command 'require 
+      203'.</P>
+    <P>If you list variables to be assigned in function definitions and there is any 
+      possibility that the script will be distributed and possibly run on earlier 
+      versions of SerialEM, you should include <br />
+      &nbsp;&nbsp; Require variables1<br />
+      somewhere in your script.&nbsp;&nbsp; Earlier versions will not pay any attention 
+      to variables on a Function line and will not work correctly, so this command is 
+      good way to catch the problem.</P>
+    <P>If you have a cleanup function that restores initial settings, you can use the 
+      command &#39;OnStopCallFunc&#39; to have the function called whenever there is an error 
+      or the user presses STOP.&nbsp; Ideally, this should be placed after commands 
+      that record the initial state; otherwise, the function should use 
+      &#39;IsVariableDefined&#39; to test if particular variables are defined before using 
+      those variables. </P>
+    <P>The existence of functions presents new possibilities for errors, and some of 
+      these errors cannot be detected in the initial checking of scripts.&nbsp; For 
+      example, a function that has already been called cannot be called again before 
+      it returns, this error may not be detected until the second call of the function 
+      during execution.</P>
+    <P><A NAME="tryCatch"></A><strong>Error Handling and TRY - CATCH - ENDTRY Blocks</strong></P>
+    <P>For automated acquisition from multiple locations, it is usually undesirable 
+      for a message box to pop up when an error occurs that stops the script.&nbsp; 
+      The simplest way to avoid this and keep acquisition going is with the command 
+      &#39;NoMessageBoxOnError&#39;.&nbsp; With this command, the message box will be 
+      intercepted, its text printed to the log, and the script stopped.&nbsp; The 
+      Navigator will then go on to the next point.&nbsp; However, this provides no way 
+      to recover from an error in cases where that is possible.</P>
+    <P>To recover from an error and possibly continue running a script, you can place 
+      commands that could result in errors inside TRY blocks, which are a feature of 
+      most programming languages.&nbsp; The structure is:</P>
+    <P>TRY</P>
+    <P>&nbsp;&nbsp; Commands that can give errors from the program</P>
+    <P>&nbsp;&nbsp; and/or&nbsp;</P>
+    <P>&nbsp;&nbsp; Tests of results&nbsp;from various operations, using a THROW statement when 
+      a test fails</P>
+    <P>CATCH</P>
+    <P>&nbsp;&nbsp; Commands to respond to the error in some way, such as by giving another 
+      message, restoring some conditions, exiting, or returning from a function</P>
+    <P>ENDTRY</P>
+    <P>An&nbsp; error generated by a higher-level operation, as well as any THROW statement after the 
+      script finds an unsatisfactory result, will make the program jump to the CATCH 
+      block and run the commands there.&nbsp; You can include text after the THROW to 
+      get a message specific to the test that failed.&nbsp; You can add a non-zero 
+      number after the TRY to suppress the log output about the error.&nbsp; 
+      Otherwise, the error will appear in the log with similar text and formatting as 
+      when using NoMessageBoxOnError.&nbsp; If no error occurs, the 
+      CATCH block is skipped.</P>
+    <P>However, errors generated by scope operations, which usually come through as 
+      being &#39;COM errors&#39;, cannot currently be caught because they cause a general 
+      error stop to be issued, which stops the script.&nbsp; The problem here is that 
+      most higher-level operations do not test for an error return from each scope 
+      call, but instead rely on this error mechanism to stop them upon scope failure. </P>
+    <P>These TRY blocks can be nested; there can even be one inside the CATCH portion 
+      of a TRY block.&nbsp; Otherwise, errors generated in the CATCH block will result 
+      in a message box, unless this TRY block is nested inside another one.&nbsp; When 
+      TRY blocks are nested, the THROW statement can be used in the CATCH section of 
+      an inner TRY block.&nbsp; If a script calls a function or another script from 
+      within a TRY block, errors or THROW statements within the called script or 
+      function will be caught by the CATCH section of this TRY block. </P>
+    <P>A THROW statement outside of any TRY block is not allowed and the initial 
+      script checking should object to this.&nbsp; If not, when the THROW is encountered, the
+      program will stop the script.</P>
+    <P>The interception of message boxes requires that the message be sent through a 
+      special call, and there are some errors that do not use that call.&nbsp; If you 
+      encounter a message box that stops acquisition and think it should not, report 
+      the exact text of the message so that this call can be changed.</P>
+    <P><A NAME="examples"></A><B>Advanced Examples</B></P>
+    <P><strong><em>Variables, loops, arithmetic, and a function: </em></strong>&nbsp;This script will save the current magnification and change to 20000x, then move 
+      the stage to a 4 by 4 array of positions centered around the current location 
+      and autofocus, take a Record, and save it at each position. Then it will 
+      restore the mag and the stage position. This is done in a function that is set 
+      up to be called if the user stops the script.&nbsp; The indentation is for readability 
+      only.</P>
+    <P># A script to illustrate variables, loops, and arithmetic</P>
+    <P style="Z-INDEX: 0">MacroName Example<br />
+      Require variables1<BR>
+      ReportMag oldMag<BR>
+      ReportStageXYZ baseX baseY<br />
+      OnStopCallFunc RestoreState<br />
+      SetMag 20000<BR>
+      Loop 4 ix<BR>
+      &nbsp;&nbsp;&nbsp; x = $baseX + $ix * 3 - 7.5<BR>
+      &nbsp;&nbsp;&nbsp; Echo Doing column at X = $X<BR>
+      &nbsp;&nbsp;&nbsp; Loop 4 iy<BR>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; y = $baseY + $iy * 2 - 5<BR>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; MoveStageTo $x $y<BR>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Autofocus<BR>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;Record<BR>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Save<BR>
+      &nbsp;&nbsp;&nbsp; EndLoop<BR>
+      EndLoop<br />
+      CallFunction RestoreState<br />
+      <br />
+      Function RestoreState<BR>
+      MoveStageTo $baseX $baseY<BR>
+      SetMag $oldmag<br />
+      EndFunction</P>
+    <P><strong><em>Waiting for drift to be low enough:</em></strong> This example will take pictures at a certain time interval, measure the 
+      displacement between each pair of pictures, and do this repeatedly until the 
+      displacement falls below a criterion or the limit on the number of iterations 
+      is reached. Note that important parameters are defined as variables at the top 
+      of the script, so it would be easy for users to set parameters without having to 
+      be adept at writing such a script.</P>
+    <P style="Z-INDEX: 0"># A script to take a picture after drift falls below a 
+      criterion<BR>
+      MacroName Drift<BR>
+      shot = Trial<BR>
+      interval = 5<BR>
+      times = 4<BR>
+      crit = 0.7<BR>
+      SuppressReports<BR>
+      $shot<BR>
+      Delay $interval<BR>
+      Loop $times index<BR>
+      &nbsp;&nbsp;&nbsp; $shot<BR>
+      &nbsp;&nbsp;&nbsp; AlignTo B<BR>
+      &nbsp;&nbsp;&nbsp; ReportAlignShift<BR>
+      &nbsp;&nbsp;&nbsp; ClearAlignment<BR>
+      &nbsp;&nbsp;&nbsp; dx = $reportedValue3<BR>
+      &nbsp;&nbsp;&nbsp; dy = $reportedValue4<BR>
+      &nbsp;&nbsp;&nbsp; dist = sqrt ($dx * $dx + $dy * $dy)<BR>
+      &nbsp;&nbsp;&nbsp; echo Distance = $dist nm<BR>
+      &nbsp;&nbsp;&nbsp; if sqrt ($dx * $dx + $dy * $dy) &lt; $crit<BR>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; echo Drift is low enough after shot 
+      $index<BR>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; break<BR>
+      &nbsp;&nbsp;&nbsp; endif<BR>
+      &nbsp;&nbsp;&nbsp; if $index &lt; $times<BR>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Delay $interval<BR>
+      &nbsp;&nbsp;&nbsp; else<BR>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Pause Drift never got below $crit: 
+      Continue anyway?<BR>
+      &nbsp;&nbsp;&nbsp; endif<BR>
+      EndLoop<BR>
+      Record</P>
+    <P style="Z-INDEX: 0"><em><strong>Three Choice Box: </strong></em>&nbsp;This example shows how to use the ThreeChoiceBox command.&nbsp; 
+      This is most easily done by using quoted strings as here:</P>
+    <P style="Z-INDEX: 0">ParseQuotedStrings 1<br />
+       header = { &#39;It is critical that you answer a question about what to do at this point.&#39; \<br />
+         &nbsp;&nbsp;
+         &#39;  This way is better than asking several yes-no questions in a row.&#39; }  <br />
+      prompt1 = { &#39;Press &quot;Fiddle&quot; to experiment with the parameters;&#39; \<br />
+       &nbsp;&nbsp;
+       &#39; this could be rewarding but dangerous&#39; }<br />
+      prompt2 = &#39;Press &quot;What to Do?&quot; to find out more about the possibilities&#39;<br />
+      prompt3 = { &#39;Press &quot;Proceed&quot; to continue the operation with current parameters;&#39; \<br />
+       &nbsp;
+       &#39;  this will give familiar results&#39; }<br />
+      buttons = { &#39;Fiddle&#39; &#39;What to Do?&#39;&nbsp; &#39;Proceed&#39; }<br />
+      ThreeChoiceBox header prompt1 prompt2 prompt3 buttons </P>
+    <P style="Z-INDEX: 0">The other alternative is to to assign each line to a 
+      variable with '@=' and make an array from those variables, but without using 
+      single quote wrappers as above, leading spaces will be lost.&nbsp; For example:</P>
+    <P style="Z-INDEX: 0">p1a @= Press &quot;Fiddle&quot; to experiment with the parameters;<br />
+      p1b @= this could be rewarding but dangerous<br />
+      prompt1 = { $p1a $p2a }
+    </P>
+    <P><A NAME="Python"></A></P>
+    <P><B>Scripting with Python</B></P>
+    <P>Scripts can be written in Python as of SerialEM 3.9.0, 3/24/21, and run 
+      scripting commands exposed in the module 'serialem'.&nbsp; Python and regular 
+      scripting can even be used together to some extent.</P>
+    <p>
+      <strong><em>Initial lines and other special features:</em>&nbsp; </strong>A python script must start with '#!Python', 
+      plus an optional version specification if there are multiple installed pythons.&nbsp; 
+      You can include lines that are blank or consist of just '#' and/or space before 
+      the '#!Python' line.&nbsp; &nbsp; If you start with '#!Python' it will 
+      use the first available version entered with a 'PathToPython' property, or just 
+      try to run it as 'python.exe' without a path if you have no property entries. If you start with, e.g., '#!Python3.6', 
+      you must have a 'PathToPython' property for that version.&nbsp; Here are other special features 
+      that you need to be aware of:</p>
+    <ul>
+      <li>The script must import the serialem module in order to call any SerialEM 
+        scripting commands.&nbsp; This can be done in three ways:
+        <br />&nbsp; import serialem
+        <br />&nbsp; import serialem as sem&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(or other alias of your choice)
+        <br />&nbsp; from serialem import *
+        <br />The recommended programming practice is to use 'import serialem' with a convenient 
+        alias like 'sem', although in a complicated script using other modules it might 
+        be better not to have an alias.&nbsp; The third form should probably be reserved 
+        for quick, private scripting.</li>
+      <li>In order for the script editor to handle Python optimally, you must have 
+        either a line importing serialem, or a '#serialemPrefix' line, in the initial 
+        lines of the script (see the section on
+      <strong><a href="hidd_macro.htm">Behavior for Python scripts</a></strong>).
+&nbsp;Specifially, the editor scans the initial lines for 
+        import lines and special comments; this scanning stops at the first non-blank line that is 
+        neither an import nor a comment.&nbsp; If it encounters the serialem import 
+        line, it uses that to determine the prefix required when completing script 
+        commands (i.e., 'serialem', the alias such as 'sem', or nothing for the three 
+        forms shown above).&nbsp; If you do not want to import serialem until later, or 
+        not at all (for a script with just functions), you specify this prefix in the 
+        initial lines instead with a line like<br /> &nbsp;&nbsp;&nbsp;#serialemPrefix sem</li>
+      <li>A script name, if desired or needed, can be entered in a comment anywhere in 
+        the script:
+        <br />&nbsp; #ScriptName name
+        <br />The older 'MacroName' works as well.&nbsp; One of these entries is needed in a 
+        script to be included in another script.&nbsp; '#LongName' can also be included
+         to specify a long name for the script.
+      </li>
+      <li>Like script names, colors for the Script Toolbar buttons can be assigned with 
+        comments using &#39;#ToolbarFillColor&#39; and &#39;#ToolbarOutlineColor&#39;.</li>
+      <li>Other Python scripts within SerialEM can be included at any point in the script, specified by their 
+        names:<br /> #include name
+        <br />The other scripts should all start with '#!Python' and a '#serialemPrefix' 
+        or serialem import line so that the editor 
+        behaves correctly, even if they are never run on their own.</li>
+      <li>Python scripts in separate files can be included at any point in the script 
+        with:<br />
+         #includeFile filename<br />
+        thus allowing you to edit scripts in an external editor of your choice and run 
+        them immediately within SerialEM.&nbsp; These points apply:
+        <ul><li>'includefile' is also recognized</li> 
+          <li>'filename' can be either the full path to the file or just the name of a file 
+            in either the current directory or one of the directories on a path list in the property 'PythonIncludePath'.</li>
+          <li> Like a 
+        Windows executable path, the list in 'PythonIncludePath' can have multiple directories separated by semicolons 
+        (but extra spaces must be avoided). The current directory is searched before the 
+        directories on the path list.</li>
+          <li> The filename can include a path relative to the current directory or one of 
+            the directories in the path list.&nbsp; The program simply appends 'filename' 
+            after each path in the list to look for the file.</li>
+          <li> Python exception reporting will show the line number within the file but not 
+            the text of the line.</li>
+          <li> There is no need for #!Python or a serialem import line unless you plan to 
+            edit within SerialEM also.</li>
+          </ul> 
+      </li>
+      <li>The script sent to Python consists of some initial lines, your script indented 
+        in a 'try' block, and exception handlers at the end.&nbsp; The additional lines 
+        are referred to as the &quot;script wrapper&quot; below.</li>
+      <li>All of the significant comments mentioned, i.e, &#39;#ScriptName&#39;, &#39;#MacroName&#39;, 
+        &#39;#LongName&#39;, &#39;#ToolbarFillColor&#39;, &#39;#ToolbarOutlineColor&#39;, &#39;#include&#39;, &#39;#includeFile&#39;, and &#39;#serialemPrefix&#39;, are also 
+        recognized with a single space after the &#39;#&#39; so that they are acceptable in 
+        Python editors.</li>
+    </ul>
+      <p>
+        You can of course import any other modules available within the Python 
+        installation; these imports can be anywhere in the script.</p>
+    <p>
+        <strong><em>Backslashes and escape characters:</em></strong> Before sending the script to Python, the backslash character, '\', is replaced 
+        by '\\' so that filenames are preserved and not misinterpreted as containing 
+        escape characters like '\f' and '\x'.&nbsp; In order to include escape 
+        characters like '\n' in your script, you need to prefix them with another 
+        character, '|'.&nbsp; Thus, the line ending to print a multi-line string to the 
+        log would be '|\r|\n'.&nbsp; For convenience, the prefix character is <em>not</em> 
+        needed for these strings consisting solely of the line endings surrounded by 
+        quotes:
+      <br />&nbsp; '\n'
+      <br />&nbsp; "\n"
+      <br />&nbsp; '\r\n'
+      <br />&nbsp; "\r\n"
+      <br />Thus, it is possible to split a SerialEM array variable on its separator with
+        <BR />&nbsp; var.split('\n')
+      <br />or assign the line ending to a Python variable with
+      <br />&nbsp; eol = '\r\n'
+      <br />&nbsp; Also, the prefix is not needed for an escaped newline '\n' (without 
+        the quotes) in a line with the command 'EchoBreakLines(', so this will work the same as in SerialEM scripting.
+      </p>
+    <p>
+      <em><strong>Calling script commands as functions:</strong></em> About 90% of SerialEM's script commands 
+        are accessible from the serialem module by calling them as functions, with the 
+        arguments in the same order as used in SerialEM scripting and shown in the help.&nbsp; 
+        The name must be the mixed case command name shown in the help and provided when 
+        using completion in the script editor.&nbsp; Required arguments come first, followed by optional ones.&nbsp; For example:
+        <br />&nbsp; sem.Autoalign()
+        <br />&nbsp; sem.AlignTo('P')
+        <br />&nbsp; sem.AlignTo('P', 1, 1)
+        <br />&nbsp; sem.CropImage('A', 100, 700, 200, 600)
+        <br />&nbsp; sem.FocusChangeLimits(-10., 5.)
+        <br />&nbsp; (isx, isy) = sem.ReportImageShift()
+        </p>
+    <p>There is type checking in the function calls: string arguments must be strings, 
+      integer arguments must be integers, and floating point arguments must be numeric 
+      (with or without a decimal point).&nbsp; A failure to have the right types will 
+      lead to an exception and a traceback in the SerialEM log.&nbsp; Any argument 
+      that the help indicates must be or can be text needs to be passed as a string.&nbsp; 
+      It should be fairly obvious from the help which arguments are integers: they are 
+      indexes of various kinds, simple 0 or non-zero entries to specify options, or 
+      more elaborate enumerated entries.&nbsp; If in doubt, consult 
+      <a href="https://bio3d.colorado.edu/ftp/SerialEM/Scripts/PythonArgTypes.txt">
+            https://bio3d.colorado.edu/ftp/SerialEM/Scripts/PythonArgTypes.txt</a>.</p>
+    <p>The return value from a script is either None, if it sets no reported values, 
+      a single value if there is one reported value, or a tuple with all of the reported values that were set.&nbsp; 
+      It should be clear from the command documentation how many reported values to 
+      expect for given arguments to the command.&nbsp; Commands that report one value 
+      when there is a failure of some kind or more values when there is not will 
+      always return a tuple for consistency.&nbsp; 
+      Numeric values are returned as floating point, other values are returned as 
+      strings.&nbsp; If it is not clear from the help which to expect, test before 
+      using, such as with 'if isinstance(val[0], str):'.&nbsp; Reported values are 
+      cleared before the next command, unlike in SerialEM scripts, so if you need to 
+      fetch one after a command, it can only be done with 'GetVariable' immediately 
+      after the command.&nbsp; Other variables set by commands such as 'ReportNavItem' 
+      can also be obtained with 'GetVariable', which will return a floating point 
+      value for values designated as numeric when they were stored.</p>
+    <p>There are two exceptions to the match between arguments: One is 'Exit'.&nbsp; From SerialEM, 
+      this takes an optional string which is printed to the log.&nbsp; From Python, 
+      the first argument is an optional integer which should be positive when calling 
+      from an exception, 0 otherwise, and the second argument can be a multi-line text 
+      string.&nbsp; Lines should be separated by '|\r|\n' to print properly in the log.&nbsp; 
+      The second exception is 'CallFunction', where in regular scripting a function 
+      call takes set of numeric arguments followed by an optional string argument.&nbsp; 
+      From Python, the string argument must come first, followed by the numeric ones.&nbsp; 
+      The string argument is ignored inside SerialEM if the function does not expect 
+      one.</p>
+    <p><strong><em>Printing to the log window: </em></strong>&nbsp;The 'Echo' function in 
+      the module can be used to print a single string to the log window.&nbsp; In 
+      addition, the standard output of the script is read through a pipe and written 
+      to the log as it becomes available.&nbsp; Thus you can use the standard Python 
+      'print()' function (or 'print' command in Python 2.7). However, this output will 
+      be delayed and may come out later than SerialEM's own output to the log unless 
+      the script output is flushed.&nbsp; All of the 'print()' statements in your 
+      script will be converted to 'SEMprint()', a Python function defined in the 
+      script wrapper that calls the standard print function with its arguments plus 
+      'flush = True.&nbsp; This will not help if you call into another module that 
+      uses 'print()', do output with 'sys.stdout.write', or are using Python 
+      2.7.&nbsp; For those cases, the script wrapper defines 'SEMflush = 
+      sys.stdout.flush' 
+      so you can write 'SEMflush() to do the flushing.&nbsp; You need not flush after 
+      every print; you can flush once just before a command where some SerialEM output 
+      is expected.</p>
+    <p><em><strong>Accessing SerialEM script variables:</strong></em>&nbsp; Three 
+      module functions allow variables to be set within the SerialEM script processor: 
+      'SetVariable', 'SetPersistentVar', and 'SetFloatVariable'.&nbsp; The module 
+      function 'GetVariable' will return a variable value, which can be either a 
+      string or a float.&nbsp; A one-dimensional array variable is stored in SerialEM 
+      as a string with values separate by newlines, which would have to written as 
+      '|\n'.&nbsp; There are three useful Python functions defined in the script 
+      wrapper:</p>
+    <ul>
+      <li>SEMarrayToFloats(var): Takes a variable returned by 'GetVariable' with one or 
+        more numeric values and returns a list of float values; thus it should work with 
+        any numeric return from 'GetVariable', not just an array.&nbsp; This will throw 
+        an exception if 'var' is neither a string nor a float or if any of the elements 
+        in a string do not convert to a float.<br />
+        Example: if 'm' has been built in regular scripting by adding a series of mean
+         values 12.3, 13.2, 11.5, 12.7 with 'AppendToArray' use<br />
+        &nbsp; &nbsp; &nbsp; &nbsp; ret = SEMarrayToFloats(sem.GetVariable('m'))<br />
+        and 'means' will be a list [12.3, 13.2, 11.5, 12.7].</li>
+      <li>SEMarrayToInts(var): Takes an array variable returned by 'GetVariable' and 
+        returns a list of integer values.&nbsp; This will throw an exception if 'var' is 
+        not a string or if any of the array elements is not an integer, so it is only 
+        useful for array variables where you know that integer values have been stored.<br />
+        Example: if 'a' is defined with 'a = { 1 2 3 4 }' in a regular script, use<br />
+        &nbsp; &nbsp; &nbsp; &nbsp; ret = SEMarrayToInts(sem.GetVariable('a'))<br />
+        and 'ret' will be a list [1, 2, 3, 4].
+      </li>
+      <li>listToSEMarray(list): Takes a list of numbers and/or strings and packs them a 
+        single string separated by newlines, which can be supplied as the argument to 
+        one of the 'SetVariable' module functions.<br />
+        Example: if 'names' is a list in Python with [0, 'View', 1, 'Focus', 2, 'Trial'], use<br />
+        &nbsp; &nbsp; &nbsp; &nbsp; SetPersistentVar('names', listToSEMarray(names))<br />
+        to create a persistent 1-D array in regular scripting with those entries.
+      </li>
+    </ul>
+    <p>
+      If you have an array of strings instead of numbers, split the string returned by 
+      'GetVariable' on newlines:&nbsp; strArr = ret.split('|\n')</p>
+    <p><strong><em>Errors and exceptions:&nbsp;</em></strong> An error within a 
+      SerialEM operation will generate an exception of type &#39;SEMerror&#39;.&nbsp; The 
+      namespace is optional here because the script wrapper imports this name.&nbsp; 
+      You can catch this exception in a &#39;try - except&#39; block.&nbsp; The message from 
+      the error should be available if you use &#39;except SEMerror as err&#39; and convert 
+      with &#39;str(err)&#39;. If appropriate, you can deal with the problem and let the 
+      script continue, but a message box with SerialEM's text will come up as usual 
+      unless you first call either 'NoMessageBoxOnError' or &#39;StartTry&#39;, because SerialEM has no other way 
+      to know that Python is catching the error.&nbsp; The latter function simply 
+      informs SerialEM that the script is entering a block where exceptions can be 
+      caught, but it is more useful because it has an optional argument to keep the 
+      error message from being printed to the log. Otherwise, there will be 
+      the same kind of 'SCRIPT ERROR' output to the log as when an error occurs within 
+      a 'Try - Catch' block in SerialEM scripting.</p>
+    <p>An error within the serialem module will generate an exception of type 
+      'SEMmoduleError', also imported by this name.&nbsp; You can catch this and try 
+      to interpret the error string if appropriate.</p>
+    <p>You can also catch Python exceptions and handle them.&nbsp; If you do not catch 
+      these or the SEMerror or SEMmoduleError exceptions, they will be caught by the script wrapper and 
+      result in script termination plus a traceback or message in the log.&nbsp; 
+      Parsing errors in the script will also be reported in the log.&nbsp; 
+      If the script with an error is open in an editor window, the program will 
+      attempt to show the line there just as when using the <strong>To Line</strong> 
+      button.&nbsp; The highlighting of the start of the line will not work if the 
+      script is run with the <strong>Run</strong> 
+      button; if you run it another way, click on the editor's title bar and the 
+      highlighting should show up then.</p>
+    <p>'sys.exit' can be used if desired instead of serialem.Exit(); it will be 
+      intercepted and terminate the script through Exit().</p>
+    <p>On some systems, starting a Python script will often or always give this message in the log:<br />
+      &nbsp;&nbsp;
+      'WARNING: Error 5 occurred assigning python processes to job object'<br />
+      because of some unfathomable difference in Windows permissions on these systems.&nbsp; 
+      The only consequence is that if SerialEM crashes, the Python process will not be 
+      killed and will be left running in the background.&nbsp; This may interfere with 
+      starting a new script, in which case it is necessary to find the process in Task 
+      Manager and kill it.</p>
+    <p><em><strong>Calls between script types and embedded python scripts: </strong></em>&nbsp;It is possible to 
+      call a Python script from a regular SerialEM script and vice versa.&nbsp; These 
+      are the specific rules:</p>
+    <ul>
+      <li>A Python script can call a regular script or function provided that the Python script was 
+        not itself called from a regular script.&nbsp; The script or function being called can call 
+        functions and other regular scripts.&nbsp; This script and other ones that it 
+        appears to call will be checked before being run.</li>
+      <li>A regular script can call a Python script provided that the regular script was 
+        not called, directly or indirectly, from a Python script; i.e., the top-level 
+        script was not Python.&nbsp; The script being called cannot call any other 
+        scripts.&nbsp; If 'CallScript' or 'CallMacro' is used with the script number, 
+        this number can be followed by arguments that will be available in the Python 
+        script as a list of strings named SEMargStrings.&nbsp; This list will always be 
+        defined, but may be empty.&nbsp; Although arguments cannot be passed when using 
+        'Call' and the script name, you can still use a name by first looking up the 
+        script name with 'FindScriptByName' then using 'CallScript -1'.</li>
+      <li>A Python script cannot call another Python script; only &#39;#include&#39; can be used 
+        to access more than one script.</li>
+      <li>The call to a Python script from a regular script can be contained in a &#39;Try - 
+        Catch&#39; block.&nbsp; Execution errors can be caught this way, but syntax errors 
+        will end the script.</li>
+      <li>The call to a regular script from a Python script can be contained in a &#39;try - 
+        except&#39; block to catch errors as usual.</li>
+    </ul>
+    <p>
+      Additionally, it is possible to embed a block of Python code within a regular 
+      script, starting with the line 'PythonScript' and ending with 'EndPythonScript'.&nbsp; 
+      The 'PythonScript' line can contain optional arguments that will be available in 
+      the list of strings 'SEMargStrings', just as for 'CallScript'.&nbsp; This 
+      mechanism is particularly useful if you want to have a single script with 
+      numerous Python functions available from regular scripting.&nbsp; If you have 
+      such a script, e.g., 'PyFuncs', you can do this is in a regular script:<br />
+&nbsp;&nbsp;&nbsp;&nbsp; PythonScript  3 $ISX $ISY<br />
+&nbsp;&nbsp;&nbsp;&nbsp; #<br />
+&nbsp;&nbsp;&nbsp;&nbsp; #!Python<br />
+&nbsp;&nbsp;&nbsp;&nbsp; import serialem<br />
+&nbsp;&nbsp;&nbsp;&nbsp; #include PyFuncs<br />
+&nbsp;&nbsp;&nbsp;&nbsp; functionInPyFuncs(SEMargStrings)<br />
+&nbsp;&nbsp;&nbsp;&nbsp; EndPythonScript</p>
+<P>      You could also make a regular script with wrapper functions to simplify the 
+      calling of a function needed from multiple places:<br />
+&nbsp;&nbsp;&nbsp;&nbsp; ScriptName PyWrappers<br />
+&nbsp;&nbsp;&nbsp;&nbsp; #<br />
+&nbsp;&nbsp;&nbsp;&nbsp; Function functionInPyFuncs 3 0<br />
+&nbsp;&nbsp;&nbsp;&nbsp; PythonScript  $argVal1 $argVal2 $argVal3<br />
+&nbsp;&nbsp;&nbsp;&nbsp; #<br />
+&nbsp;&nbsp;&nbsp;&nbsp; #!Python<br />
+&nbsp;&nbsp;&nbsp;&nbsp; import serialem<br />
+&nbsp;&nbsp;&nbsp;&nbsp; #include PyFuncs<br />
+&nbsp;&nbsp;&nbsp;&nbsp; functionInPyFuncs(SEMargStrings)<br />
+&nbsp;&nbsp;&nbsp;&nbsp; EndPythonScript<br />
+&nbsp;&nbsp;&nbsp;&nbsp; #<br />
+&nbsp;&nbsp;&nbsp;&nbsp; EndFunction</p>
+<p>  and from a regular script you would just need<br />
+&nbsp;&nbsp;&nbsp;&nbsp; CallFunction PyWrapper::functionInPyArgs 3 $ISX $ISY
+  </p>
+    <p><a name="pythonInstall"<strong><em><strong>Installation options:</strong>&nbsp; </em></strong></a>There must be at least 
+      one Python installation, but can be multiple ones.</p>
+    <p>The PythonModules directory is now included in the SerialEM installation 
+      package and 
+      unpacked in the directory with the SerialEM 
+      executable.&nbsp; To use a command in a SerialEM executable newer than the 
+      install package, you can obtain an up-to-date set of modules from the 
+      <a href = "https://bio3d.colorado.edu/SerialEM/download.html#PythonModules"> SerialEM download page</a>.&nbsp; 
+      If you unpack this anywhere other than the SerialEM directory, the property &#39;PythonModulePath&#39; must be defined with the 
+      path to this directory of modules.&nbsp; This package contains modules for 
+      32-bit Python 2.7, 3.4, and 3.5, and 64-bit Python 3.4, 3.5, 3.6, 3.8,
+      3.9, 3.11, 3.12, 3.13, and 3.14.</p>
+    <p>If you have one Python on the system path that is 3.5 or higher, you are all 
+      set.&nbsp; If you have multiple Pythons, Python is not on the system path, or 
+      the version is 3.4 or 2.7, you must have one or more &#39;PathToPython&#39; property 
+      entries.&nbsp; These should have the following form (changed for your actual 
+      path to the Python in each case): <br />
+&nbsp;&nbsp;&nbsp;&nbsp; PathToPython 3.4-64 C:\Program Files\Python34<br />
+&nbsp;&nbsp;&nbsp;&nbsp; PathToPython 3.5-64 C:\Program Files\Python35<br />
+&nbsp;&nbsp;&nbsp;&nbsp; PathToPython 3.6 C:\Program Files\Python36<br />
+&nbsp;&nbsp;&nbsp;&nbsp; PathToPython 3.8 C:\Program Files\Python38<br />
+&nbsp;&nbsp;&nbsp;&nbsp; PathToPython 3.9 C:\Program Files\Python39<br />
+&nbsp;&nbsp;&nbsp;&nbsp; PathToPython 3.11 C:\Program Files\Python311<br />
+&nbsp;&nbsp;&nbsp;&nbsp; PathToPython 3.12 C:\Program Files\Python312<br />
+&nbsp;&nbsp;&nbsp;&nbsp; PathToPython 3.13 C:\Program Files\Python313<br />
+&nbsp;&nbsp;&nbsp;&nbsp; PathToPython 3.14 C:\Program Files\Python314<br />
+&nbsp;&nbsp;&nbsp;&nbsp; PathToPython 2.7 C:\Program Files (x86)\Python27<br />
+&nbsp;&nbsp;&nbsp;&nbsp; PathToPython 3.4-32 C:\Program Files (x86)\Python34<br />
+&nbsp;&nbsp;&nbsp;&nbsp; PathToPython 3.5-32 C:\Program Files (x86)\Python35<br />
+      See the description of PathToPython for more details.&nbsp; 
+      These specifications will allow the modules to be found in the distributed 
+      module directory.</p>
+    <p>Some Python packages are available on the IMOD/SerialEM web site:</p>
+      <ul>
+      <li> 32-bit <a href = "https://bio3d.colorado.edu/imod/windows/python-2.7.18.msi">Python 2.7</a> 
+      <li> 32-bit <a href = "https://bio3d.colorado.edu/imod/windows/python-3.4.4.msi">Python 3.4</a> 
+      <li> 64-bit <a href = "https://bio3d.colorado.edu/imod/windows/python-3.4.3.amd64.msi">Python 3.4</a> 
+      <li> 64-bit <a href = "https://bio3d.colorado.edu/imod/windows/python-3.8.8-amd64.exe">Python 3.8</a> 
+      <li> 64-bit <a href = "https://bio3d.colorado.edu/imod/windows/python-3.12.8-amd64.exe">Python 3.12</a>
+      </ul>
+      <p>
+       For older Python, click on the downloaded Python file to install it; it installs without
+       using 'Run as Administrator'. For Python 3.8, right click on the file and
+       select 'Run as Administrator'.&nbsp; Python does not need to install in the
+    default location that it offers; you can put it in locations like the ones above (e.g.,
+    set the install location to 'C:\Program Files\Python34').&nbsp; 
+      Check the option to add Python to the PATH if one is present, and you
+    might as well let it disable the path length limit if that is
+    offered.&nbsp; If you
+    customize the installation to leave out unneeded components (e.g.,
+    Documentation, tcl/tk, and the test suite), be sure to keep pip if that
+    is listed.
+      </p>
+        <P>
+      To use pip and install packages into the Python installation's 'site-packages', you will need to open
+           a command prompt window as administrator.&nbsp; If you put Python on the path, you can 
+          just use the command 'pip'; otherwise you can run it from the Python Scripts directory, e.g., give
+          the command 'C:\Program Files\Python34\Scripts\pip'.
+        </p>
+    <p>
+      <em><strong>Running scripts in an externally run Python: </strong></em>&nbsp;An 
+      externally run Python script can take control of SerialEM and execute script 
+      commands.&nbsp; This can be done either from an interactive Python window or 
+      from a script run at the command line.</p>
+    <ul>
+      <li>The appropriate serialem module must be on the Python path.&nbsp; This can be 
+        done either by setting the environment variable PYTHONPATH (or adding to it if 
+        it is already set) with the path to the module, or by adding it to the system 
+        path within the script, such as with <br />
+        &nbsp;&nbsp;&nbsp;&nbsp; sys.path.insert(0, 'C:\Program Files\SerialEM\PythonModules')<br />
+      where you would add '2.7', '3.4-32', or '3.4-64' for those versions.</li>
+      <li>The SerialEM property 'EnableExternalPython' must be set non-zero to allow 
+        connections.&nbsp; This property can be set with the 'SetProperty' script 
+        command, so the connections can be enabled or disabled during a session.</li>
+      <li>By default, the module will try to connect to SerialEM on port 48888 in the 
+        local host (IP 127.0.0.1).&nbsp; You can modify this is in two different ways: 
+        by setting environment variables PY_SERIALEM_PORT and/or PY_SERIALEM_IP with a 
+        different port or IP address, respectively; or by calling the module function 
+        ConnectToSEM(port, IP_address) as the first function call to the module.&nbsp; 
+        'Port' is an integer and 'IP_address' is a string.&nbsp; Both arguments are 
+        optional, so you can call it with just the port.&nbsp; Values passed through 
+        this function call will override the environment variables if any. </li>
+      <li>&nbsp;If you change the port, define it in the SerialEM properties file with 
+        the entry 'SocketServerPort 8' plus the alternative port.&nbsp; Do not use 48887 or 48889 
+        - they are dedicated for running Python scripts from SerialEM.</li>
+      <li>The first actual function call to SerialEM is considered to start a script, 
+        and it will leave the program waiting for another command, with &#39;EXTERNAL 
+        CONTROL&#39; in the status bar.&nbsp; The program stays in this state until an Exit 
+        command is received or the external Python exits (i.e., when a script ends or an 
+        interactive Python is closed). If the program is busy when the first command it given, it will 
+        raise a SEMmoduleError exception with text indicating that SerialEM 'is now 
+        busy'.&nbsp; If you call Exit with no arguments or with a 1, it will not raise a 
+        SEMexited exception; call with a 0 to have this exception be raised, such as if 
+        you want to catch it from multiple places.</li>
+      <li>After the first command is received, the <strong>STOP</strong> button will be 
+        enabled and can be used to regain user control of the program.&nbsp; If this happens, 
+        SerialEM will return an error code on either the command that was being 
+        processed during the STOP, or on the next command from Python, if the script was 
+        doing something else when the button was pressed.&nbsp; The module will raise a 
+        SEMexited exception with the message &#39;User STOP&#39; instead of the usual&nbsp; 
+        &#39;Normal exit&#39;.</li>
+      <li>Do not try to run two operations at once.&nbsp; If you are working in multiple 
+        panes of a Jupyter notebook, be sure a command is completed before running one 
+        in another pane.</li>
+    </ul>
+    <p>
+      For connecting from a Windows machine, you can use the modules in the 
+      PythonModules package.&nbsp; The module will also build and work on Linux and 
+      Mac OS.&nbsp; The source code is copied to a github repository at
+      <a href="https://github.com/mastcu/PythonModule">
+      https://github.com/mastcu/PythonModule</a> which you can clone with:</P>
+    <p>
+      &nbsp;&nbsp;&nbsp;&nbsp; git clone https://github.com/mastcu/PythonModule
+      </P>
+    <p>
+      and is also copied to a mercurial repository at
+      <a href="https://bio3d.colorado.edu/SerialEM/PythonModule/">https://bio3d.colorado.edu/SerialEM/PythonModule/</a>
+      which you can clone with
+      </P>
+      <p>
+      &nbsp;&nbsp;&nbsp;&nbsp; hg clone https://bio3d.colorado.edu/SerialEM/PythonModule/ 
+        </P>
+      <p>
+      The module is built by running the desired Python 
+      with this command:
+    </p>
+    <p>
+      &nbsp;&nbsp;&nbsp;&nbsp; python setup.py build</p>
+    <p>
+      and the module is left in a &#39;lib...&#39; subdirectory of &#39;build&#39;.&nbsp; The module 
+      needs to be rebuilt to access any new commands added to &#39;MacroMasterList.h&#39;; you 
+      can update it with &#39;git pul&#39; or &#39;hg pull -u&#39; depending on repository type.</p>
+    <p>&nbsp;</p>
+    </basefont>
+  </BODY>
+</HTML>

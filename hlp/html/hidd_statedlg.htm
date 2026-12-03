@@ -1,0 +1,217 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+  <HEAD>
+    <TITLE>Imaging State Dialog</TITLE>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <style type="text/css"> <!-- BODY { font-family:"Arial" } TD { font-size:16 }
+  --></style>
+  </HEAD>
+  <BODY BGCOLOR="#ffffff" TEXT="#000000">
+    <basefont size="2">
+    <P><A NAME="hidd_statedlg"></A><B><FONT size="3">Imaging State Dialog</FONT></B></P>
+    <P>This dialog allows you to store and return to a set of microscope settings and 
+      imaging parameters. It distinguishes between three kinds of states:</P>
+    <P><B><I>Imaging states:</I></B> An imaging state consists of the state of the 
+      microscope together with the parameters used to acquire an image.&nbsp; Outside 
+      of Low Dose mode, such a state can store Record or Mont-map parameters; whereas in Low 
+      Dose mode, states can be stored separately for Record, View, Focus, Trial, and Search, as well 
+      as for Mont-map, where the Record microscope parameters and the Mont-map camera 
+      parameters are stored.&nbsp; A 
+      state always includes the magnification, spot size, intensity, probe mode for a 
+      Thermo/FEI scope or alpha for a JEOL, and energy filter settings if any (slit 
+      in/out, slit width, energy loss, whether to do zero loss).&nbsp; If there is an 
+      electronic dose modulator, the EDM percentage is saved.&nbsp; If aperture 
+      movement is supported, objective and condenser aperture sizes are saved.&nbsp; The stored state for 
+      a Low Dose area consists of all of the settings of the respective area; a Search 
+      or View area state also includes the added beam shift and beam tilt values, and 
+      the Search or View shift and 
+      defocus offsets.&nbsp; The latter makes it convenient to save states for 
+      different defocus offsets, which would typically require different shift 
+      offsets.</P>
+    <P>The acquisition parameters stored with a state include the camera,
+      binning, exposure time, frame size, drift settling, and type of shuttering and
+      processing, as well as whether subframes are being stored from a direct
+      detector.&nbsp; For a direct detector camera, parameters also include the
+      processing mode if relevant (linear, counting, super-resolution), the frame time,
+      whether alignment is being done, the type of alignment (in the camera software,
+      in SerialEM or the SEMCCD plugin, or
+      in IMOD), and the index of the frame alignment parameter set.&nbsp; Also, the
+      processing mode will be saved for all other camera parameter sets for a non-Low
+      Dose state, since such a state specifies illumination for all camera modes and
+      it might be necessary to switch to or from linear mode.</P>
+    <P><B><I>Map Acquire states:</I> </B>A map acquire state consists of all the
+      parameters needed to acquire more maps of the same kind as a given Navigator
+      map, or to acquire matching images for realignment. This state includes both an imaging state and the file where maps are to
+      be saved, which can be a montage.&nbsp; The state for a map taken in Low Dose 
+      mode will be either Record, View, or Search.</P>
+    <P><em><strong>Scheduled states:</strong></em> These states can be stored with the
+      <strong>Imaging State</strong> 
+      button in the Navigator dialog for an acquisition item where a file is set to be 
+      opened (including for a tilt series).&nbsp; Outside of Low Dose mode, the state 
+      saved is Record as usual.&nbsp; In Low Dose mode, it is Record if a single-frame 
+      file is to be opened, but can be Record, View, or Search if a montage is to be 
+      opened, depending on how the montage is set to be acquired.</P>
+    <P><strong><em>The table:</em></strong> The dialog shows a table of imaging states that are saved with your settings.
+      The essential properties of the state are summarized in the table: 
+      <br />&nbsp;&nbsp;&nbsp; LD:  'R', 'V', &#39;F, &#39;T&#39;, or 'S' for a Low Dose state, &#39; - ' otherwise
+      <br />&nbsp;&nbsp;&nbsp; Cam: The camera number, based on their order in any dialogs and numbered from 1
+      <br />&nbsp;&nbsp;&nbsp; Mag: The magnification
+      <br />&nbsp;&nbsp;&nbsp; Spot: The spot size, plus 'uP' or 'nP' for probe mode on 
+      Thermo/FEI scopes or 'a#' for alpha on a JEOL<br />&nbsp;&nbsp;&nbsp; Int: Intensity: Percent C2 or C3 or illuminated area
+      <br />&nbsp;&nbsp;&nbsp; Def: Either the defocus offset for a View or Search state, or the target defocus
+      if saved for a non-Low Dose state
+      <br />&nbsp;&nbsp;&nbsp; Exp: Exposure time in seconds
+      <br />&nbsp;&nbsp;&nbsp; Bin: Binning
+      <br />&nbsp;&nbsp;&nbsp; Frame: The frame size in 1000's (e.g.,
+      2048 x 1536 shows up as 2.0x1.5)
+      , followed by &#39;M&#39; for a Mont-map state<br />&nbsp;&nbsp;&nbsp; Name: The name entered in the text box
+      <br />Clicking a line in the table selects the
+      current line in the table, and double clicking actually sets the state if 
+      possible.</P>
+    <P>If you set the program focus to this dialog by clicking on the title bar, up 
+      and down arrows work for scrolling through the table.</P>
+    <P><strong><em>The Prior state:</em></strong> The &#39;Prior&#39; line summarizes the 
+      state that was left upon the first setting of a state, and that will be returned 
+      to if <strong>Restore State</strong> 
+      is pressed or if state is restored by other means.&nbsp; When multiple states of the same kind are set in succession, 
+      the states do not form a stack that can be undone in succession, nor does a 
+      previously set state become the Prior state.</P>
+    <P><em><strong>Menu</strong></em></P>
+      <P>In SerialEM 4.3 (Nov 2026), an <a href="states_menu.htm">Imaging States Dialog menu</a> was added which provides functionality to save and load 
+          imaging state files. Additionally, the option to display state indexes was moved 
+          into this menu.</P>
+      <P><em><strong>Controls</strong></em></P>
+    <P><B>Add Current State</B></P>
+    <P>This button adds the current microscope and imaging parameters as a new imaging
+      state in the table.</P>
+    <P><B>Name</B></P>
+    <P>You can enter a name for the current state in the table with this text box.</P>
+    <P><strong>Add Mont-Map State</strong></P>
+    <P>This button adds the Mont-map camera parameters and either the current 
+      microscope parameters (outside of Low Dose) or the Low Dose Record area 
+      parameters as a new imaging state.</P>
+    <P><strong>Save Target Defocus</strong></P>
+    <P>This button allows you to save the value of the target defocus for autofocusing 
+      in a non-Low Dose state.&nbsp; Saving target defocus is optional because it is a 
+      recent addition and saving it by default would not be desired in some scenarios.&nbsp; 
+      When a state with target defocus stored is entered or left, the microscope 
+      defocus is changed by the change in target defocus, so the target can also be 
+      used as a defocus offset.</P>
+    <P><B>Selected State: Go To</B></P>
+    <P>This button will change the microscope and acquisition settings to the imaging state
+      on the current line of the table. It is equivalent to double clicking on a line
+      of the table. If the selected state is a Low-Dose state, then the parameters of
+      one Low Dose area will be replaced by the parameters of the stored
+      state, but the program may not go to that area if it is in another one. The 
+      pre-existing state is summarized on a line starting with 'Prior' in the same 
+      format as the table.&nbsp; </P>
+    <ul>
+      <li>After setting one imaging state, you can still use this button to set a
+      different state, without first returning to the pre-existing imaging state.&nbsp; 
+        The previously set state does not replace the original pre-existing state.
+      </li>
+      <li>Outside of Low Dose mode, setting a different state will completely replace 
+        the previously set state.</li>
+      <li>In Low Dose mode, the state can be set for each of the five areas 
+        independently, so you can set the state for Record or Mont-map, View, Focus, 
+        Trial (if different), and Search in 
+        succession without restoring or replacing any of those.&nbsp; However, if you go 
+        to another state for the same area, it will replace the previously set state for 
+        that area.&nbsp; The situation with Record and Mont-map is a bit different; if 
+        you set the state for one then the other, the microscope parameters of the 
+        Record area will be replaced when the second state is set.</li>
+      <li>If the option to keep Focus and Trial identical is checked in the Low Dose 
+        panel, then setting one of these states will change the microscope parameters 
+        for the other, but not its camera parameters.</li>
+      <li>The area position relative to Record and the offset of a camera subarea from 
+        center are saved for both Focus and Trial states.</li>
+      <li>When Focus or Trial is set and the scope is currently in that area (or the 
+        other area, if they are kept at the same position), the program will switch to 
+        the Record area before changing the parameters of the state being set.</li>
+      <li>If one or more states are set in Low Dose and then the mode is turned off, 
+        the prior state of Low Dose parameters is restored to avoid inconsistent changes 
+        and loss of some parameters.</li>
+      <li>When Low Dose mode is toggled, what happens to the prior state is governed by 
+        internal factors and depends on the 
+        circumstances:</li>
+      <UL>
+        <li>When entering Low Dose by setting a state, a prior state is kept or set.</li>
+        <li>When entering Low Dose by toggling the mode in the Low Dose panel or with a 
+          script command, a prior state is cleared.</li>
+        <li>When leaving Low Dose by setting a state, a previous prior state is cleared 
+          but a new one is set with the last Low Dose state.</li>
+        <li>When leaving Low Dose otherwise, the prior state is cleared.</li>
+      </UL>
+      <li>Each currently set state is marked in the table with a &dagger; after the 
+        frame size.</li>
+    </ul>
+    <P><B>Selected State: Update</B></P>
+    <P>If an imaging state has been set from the currently selected line of the table,
+      this button is enabled and allows you to update that state with the current
+      microscope and imaging parameters.</P>
+    <P><B>Selected State: Delete</B></P>
+    <P>This button deletes the current line of the table.</P>
+    <P><B>Selected State: List</B></P>
+    <P>This button prints an extensive listing of state parameters to the log window, 
+      described more fully for the <a href="script_commands.htm#ListImagingState">
+      ListImagingState</a> script command.</P>
+    <P><strong>Set apertures with state</strong></P>
+    <P>The checkbox controls whether aperture settings stored in the selected state 
+      are set when the state is gone to.&nbsp; The option appears when aperture 
+      movement is supported; it is disabled if there are no aperture values recorded 
+      for the state.&nbsp; If there are apertures stored, the line includes the size 
+      of each aperture being considered: C for condenser, C1 for the JEOL C1 aperture 
+      if both are supported, and O for objective.&nbsp; To get apertures saved in an 
+      existing state, go to that state and use the <strong>Update</strong> button.&nbsp; When the option is on, 
+      going to the state will set the apertures immediately, even in Low Dose mode 
+      where it defers setting the scope parameters for an area until that area is gone 
+      to.</P>
+    <P>If you set more than one Low Dose state and this option is set for more than 
+      one of them, the apertures will be set on each of them in turn.&nbsp; If that 
+      leaves the apertures in the wrong state, select and go to the state with the 
+      desired apertures again.&nbsp; If you do plan to set a suite of Low Dose states, 
+      it is best to select this option for only one of them, thus avoiding conflicts.&nbsp; 
+      When state is restored, the original apertures, before any Low Dose state was 
+      set, are restored.</P>
+    <P><B>Go to Map Acquire State</B></P>
+    <P>This button is enabled if the Navigator is open and the current item there is a
+      map. It will change the microscope and imaging parameters to the state used to
+      acquire that map, and make the file where that map is stored be the current
+      file (opening it if necessary). Once you have set a map acquire state, you can
+      only return from it, not set a different map acquire or imaging state.&nbsp; 
+      When the map was taken in Low Dose mode, switching to its state may or may not 
+      stay in Low Dose mode, depending on whether the given Low Dose area parameters 
+      have changed too much from their values when the map was acquired.</P>
+    <P><B>Go to Scheduled State</B></P>
+    <P>This button is enabled if the current Navigator item is marked for acquisition
+      and there is a stored imaging state or Low Dose Focus area position scheduled to be set when that item is ready
+      to be acquired. Press this button to revisit and check the stored state or Focus
+        position. If you
+      need to change some properties of a scheduled state, you can make the change
+      then press the <strong>Imaging State</strong> button in the Navigator to update the state that
+      will be set.</P>
+    <P><B>Add Map Acquire State to Table</B></P>
+    <P>This button adds the imaging state used to acquire the current Navigator item 
+      as a new line in the table. This is not a full map acquire state, so the file 
+      where the map was saved is irrelevant. This button is of limited usefulness in 
+      Low Dose mode because the area-specific information is not preserved and the 
+      result is a non-Low Dose state that sets Record parameters only. </P>
+    <P><B>Restore Prior State</B></P>
+    <P>The button restores all settings to what they were before a state was set by any
+      of the above means. If the imaging state was set two or more times in
+      succession, the system is returned to the condition it was in before state was
+      set the first time, not to the state just before the last one. If you set the 
+      imaging state for more than one Low Dose area, they will all be restored to 
+      their prior states.&nbsp; If you are
+      leaving a map acquire state, the file that was current prior to entering that
+      state will be made current again, and the file associated with that map state
+      will be closed again if it was opened
+    </P>
+    <P><B>Forget Prior State</B></P>
+    <P>Use this button to make the current state the one that will be returned to after
+      going to new states and restoring from them. In other words, the program will
+      forget that you changed state. You are then free to select a new map acquire
+      state without returning from the current state.</P>
+    </basefont>
+  </BODY>
+</HTML>
